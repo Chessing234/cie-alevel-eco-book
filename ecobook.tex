@@ -91,7 +91,7 @@
 \definecolor{CurveRose}{HTML}{D85A3C}         % KG coral-orange
 \definecolor{CurveSage}{HTML}{0E7C7B}         % KG signature teal
 \definecolor{CurveGold}{HTML}{D69528}         % KG warm amber
-\definecolor{GuideRule}{HTML}{C9C2B2}         % warm cream guide
+\definecolor{GuideRule}{HTML}{8C8371}         % warm taupe guide (darkened for visibility)
 \definecolor{FillPrimary}{HTML}{D5E6E5}       % pale teal wash
 \definecolor{FillSecondary}{HTML}{F5D9C9}     % pale orange wash
 \definecolor{FillPositive}{HTML}{DAE9DC}      % pale sage wash
@@ -122,7 +122,7 @@
   curve D shift/.style={line width=0.9pt, color=CurveGold, densely dashed},
   curve E shift/.style={line width=0.9pt, color=CurveDanger, densely dashed},
   % Dotted guide / projection lines
-  guide line/.style={line width=0.4pt, color=GuideRule, densely dotted},
+  guide line/.style={line width=0.55pt, color=GuideRule, densely dotted},
   % Equilibrium / key point markers
   econ point/.style={
     circle, inner sep=0pt, minimum size=5pt,
@@ -146,11 +146,11 @@
   },
   % Annotation labels (fill=white keeps projection lines and curves from
   % visually striking through tick symbols, curve names, and notes)
-  axis label/.style={font=\small, color=AxisCharcoal, fill=white, inner sep=1.6pt, outer sep=0.2pt},
+  axis label/.style={font=\small, text=AxisCharcoal, fill=white, inner sep=1.6pt, outer sep=0.2pt},
   curve label/.style={font=\small\itshape, fill=white, inner sep=1.8pt, outer sep=0.2pt},
-  tick label/.style={font=\small, color=AxisCharcoal, fill=white, inner sep=1.6pt, outer sep=0.2pt},
-  annot/.style={font=\footnotesize, color=AnnotGray, fill=white, inner sep=1.6pt, outer sep=0.2pt},
-  annot accent/.style={font=\footnotesize\itshape, color=CurveRose, fill=white, inner sep=1.6pt, outer sep=0.2pt},
+  tick label/.style={font=\small, text=AxisCharcoal, fill=white, inner sep=1.6pt, outer sep=0.2pt},
+  annot/.style={font=\footnotesize, text=AnnotGray, fill=white, inner sep=1.6pt, outer sep=0.2pt},
+  annot accent/.style={font=\footnotesize\itshape, text=CurveRose, fill=white, inner sep=1.6pt, outer sep=0.2pt},
   % Region / area labels (replaces \tiny usage)
   region label/.style={font=\scriptsize\bfseries, fill=white, inner sep=1.6pt, outer sep=0.2pt},
   % For pgfplots nodes that only set font=/color= (not using the styles above)
@@ -160,12 +160,12 @@
     -{Stealth[length=4pt, width=2.5pt]},
     line width=0.6pt, color=CurveGold
   },
-  % Fill styles
-  fill primary/.style={fill=FillPrimary, fill opacity=0.55},
-  fill positive/.style={fill=FillPositive, fill opacity=0.55},
-  fill negative/.style={fill=FillNegative, fill opacity=0.55},
-  fill gold/.style={fill=FillGold, fill opacity=0.55},
-  fill secondary/.style={fill=FillSecondary, fill opacity=0.55},
+  % Fill styles (restrained opacity -- shading supports the diagram, doesn't dominate it)
+  fill primary/.style={fill=FillPrimary, fill opacity=0.32},
+  fill positive/.style={fill=FillPositive, fill opacity=0.32},
+  fill negative/.style={fill=FillNegative, fill opacity=0.32},
+  fill gold/.style={fill=FillGold, fill opacity=0.32},
+  fill secondary/.style={fill=FillSecondary, fill opacity=0.32},
   % Horizontal floor/ceiling line
   price floor/.style={line width=0.8pt, color=CurveDanger, densely dash dot},
 }
@@ -175,8 +175,8 @@
 % the arrow tips at the high-$Q$ corner where curves meet the axes).
 \newcommand{\econAxisNameLabels}[4]{%
   % #1 = $x$-axis endpoint, #2 = horizontal-axis name, #3 = $y$-axis endpoint, #4 = vertical-axis name
-  \node[axis label, anchor=north, inner sep=2.2pt] at ($ (0,0)!0.5!(#1,0) + (0,-0.5) $) {#2};
-  \node[axis label, anchor=south, rotate=90, inner sep=2.2pt] at ($ (0,0)!0.5!(0,#3) + (-0.58,0) $) {#4};
+  \node[axis label, anchor=north, inner sep=2.2pt] at ($ (0,0)!0.5!(#1,0) + (0,-0.7) $) {#2};
+  \node[axis label, anchor=south, rotate=90, inner sep=2.2pt] at ($ (0,0)!0.5!(0,#3) + (-0.8,0) $) {#4};
 }
 
 % --- Master pgfplots style for axis-based diagrams ---
@@ -186,9 +186,9 @@
     axis line style={line width=0.55pt, color=AxisCharcoal,
                      -{Stealth[length=5pt, width=3.5pt]}},
     tick style={draw=none},
-    label style={font=\small, color=AxisCharcoal, fill=white, inner sep=2pt, outer sep=0.2pt},
-    tick label style={font=\small, color=AxisCharcoal, fill=white, inner sep=1.6pt, outer sep=0.2pt},
-    title style={font=\small\bfseries, color=CurveNavy, fill=white, inner sep=2pt, outer sep=0.2pt},
+    label style={font=\small, text=AxisCharcoal, fill=white, inner sep=2pt, outer sep=0.2pt},
+    tick label style={font=\small, text=AxisCharcoal, fill=white, inner sep=1.6pt, outer sep=0.2pt},
+    title style={font=\small\bfseries, text=CurveNavy, fill=white, inner sep=2pt, outer sep=0.2pt},
     % Descriptive coordinates: labels sit in the margin, not inside the plot wedge
     every axis x label/.style={
       at={(axis description cs:0.5,-0.16)},
@@ -215,7 +215,7 @@
   curve tertiary shift/.style={thick, color=CurveSage, line width=0.9pt, densely dashed},
   curve accent shift/.style={thick, color=CurveGold, line width=0.9pt, densely dashed},
   curve danger shift/.style={thick, color=CurveDanger, line width=0.9pt, densely dashed},
-  guide projection/.style={densely dotted, color=GuideRule, line width=0.4pt},
+  guide projection/.style={densely dotted, color=GuideRule, line width=0.55pt},
   % Standard point marker for pgfplots
   econ point/.style={only marks, mark=*, mark size=2.5pt, color=AxisCharcoal},
   econ point accent/.style={only marks, mark=*, mark size=2.5pt, color=CurveRose},
@@ -466,7 +466,7 @@
   {\fontsize{14pt}{14pt}\sffamily\bfseries\color{GoldAccent}%
     \MakeUppercase{Chapter \thechapter}}
   {6pt}
-  {\fontsize{34pt}{38pt}\sffamily\bfseries\color{NavyPrimary}\hyperlink{toc}}
+  {\fontsize{27pt}{31pt}\sffamily\bfseries\color{NavyPrimary}\hyperlink{toc}}
   [\vspace{\EconChapRuleTop}{\color{MidBlue}\rule{\linewidth}{2pt}}\vspace{\EconChapRuleBot}]
 \titlespacing*{\chapter}{0pt}{28pt}{34pt}
 
@@ -936,15 +936,15 @@ The price mechanism performs three crucial functions:
 
   % Supply curve
   \draw[curve C] (0.4,0.3) -- (5.4,5.3);
-  \node[curve label, color=CurveSage, anchor=south west] at (5.2,5.0) {$S$};
+  \node[curve label, text=CurveSage, anchor=south west] at (5.45,5.35) {$S$};
 
   % Demand curve D1
   \draw[curve A] (0.4,5.2) -- (5.6,0.3);
-  \node[curve label, color=CurveNavy, anchor=south west] at (5.15,0.95) {$D_1$};
+  \node[curve label, text=CurveNavy, anchor=south west] at (5.15,0.95) {$D_1$};
 
   % Demand curve D2 (shifted right)
   \draw[curve B shift] (1.6,5.2) -- (5.9,1.1);
-  \node[curve label, color=CurveRose, anchor=south west] at (5.35,1.55) {$D_2$};
+  \node[curve label, text=CurveRose, anchor=south west] at (5.35,1.55) {$D_2$};
 
   % Equilibrium 1 -- projection lines
   \draw[guide line] (2.9,2.85) -- (2.9,0);
@@ -957,13 +957,13 @@ The price mechanism performs three crucial functions:
   % S ∩ D2: x−0.1 = −0.9535x+6.726 → x=3.49, y=3.39
   \draw[guide line] (3.49,3.39) -- (3.49,0);
   \draw[guide line] (3.49,3.39) -- (0,3.39);
-  \node[tick label, color=CurveRose, below] at (3.49,-0.15) {$Q_2$};
-  \node[tick label, color=CurveRose, left] at (-0.15,3.39) {$P_2$};
+  \node[tick label, text=CurveRose, below] at (3.49,-0.15) {$Q_2$};
+  \node[tick label, text=CurveRose, left] at (-0.15,3.39) {$P_2$};
   \node[econ point accent] at (3.49,3.39) {};
 
-  % Shift arrow
-  \draw[shift arrow] (3.0,1.4) -- (4.0,1.4);
-  \node[annot accent, below] at (3.5,1.32) {Demand rises};
+  % Shift arrow -- spans from D1 to D2 at the same height
+  \draw[shift arrow] (3.48,2.3) -- (4.64,2.3);
+  \node[annot accent, below] at (4.06,2.2) {Demand rises};
 \end{tikzpicture}%
 }{%
 \textbf{\color{CurveNavy}How it works:}\\[\EconFigVsepStd]
@@ -1119,7 +1119,7 @@ The more you reallocate resources, the greater the productive capacity you sacri
   % Curved PPC
   \draw[curve A, domain=0:4.8, samples=120]
         plot (\x, {sqrt(23.04 - \x*\x)});
-  \node[curve label, color=CurveNavy] at (4.55, 1.55) {PPC};
+  \node[curve label, text=CurveNavy] at (4.75, 1.95) {PPC};
 
   % Points A--D on the curve
   \node[econ point] (ptA) at (0,4.8) {};
@@ -1135,12 +1135,12 @@ The more you reallocate resources, the greater the productive capacity you sacri
   % Point inside (inefficient)
   \node[econ point open, draw=CurveRose, fill=FillSecondary] at (1.8,1.8) {};
   \node[annot accent, right] at (1.95,1.8) {X};
-  \node[annot, color=CurveRose, font=\footnotesize\itshape] at (2.65,1.25) {inefficient};
+  \node[annot, text=CurveRose, font=\footnotesize\itshape] at (2.65,1.25) {inefficient};
 
   % Point outside (unattainable)
   \node[econ point open, draw=CurveSage, fill=FillPositive] at (3.9,3.9) {};
-  \node[annot, color=CurveSage, right, font=\footnotesize] at (4.05,3.9) {Y};
-  \node[annot, color=CurveSage, font=\footnotesize\itshape] at (4.65,4.3) {unattainable};
+  \node[annot, text=CurveSage, right, font=\footnotesize] at (4.05,3.9) {Y};
+  \node[annot, text=CurveSage, font=\footnotesize\itshape] at (4.65,4.3) {unattainable};
 
   % Increasing OC arrows (progressively lighter to show increasing cost)
   \draw[shift arrow, color=CurveGold] (0.15,4.72) -- (2.35,4.15);
@@ -1173,7 +1173,7 @@ A straight PPC implies \emph{constant opportunity cost} -- the same amount of Go
 
   % Straight PPC
   \draw[curve A] (0,4.6) -- (4.6,0);
-  \node[curve label, color=CurveNavy] at (4.05, 0.85) {PPC};
+  \node[curve label, text=CurveNavy] at (4.3, 0.9) {PPC};
 
   % Equal-sized steps along the PPC
   \node[econ point] at (0,4.6) {};
@@ -1193,10 +1193,10 @@ A straight PPC implies \emph{constant opportunity cost} -- the same amount of Go
   \draw[guide line] (2.3,2.3) -- (3.45,2.3) -- (3.45,1.15);
 
   % Dimension labels with braces
-  \draw[decorate, decoration={brace, amplitude=3pt, mirror}, color=CurveGold, line width=0.4pt]
-    (0,4.68) -- (1.15,4.68) node[midway, above=3pt, annot, color=CurveGold] {$\Delta X$};
   \draw[decorate, decoration={brace, amplitude=3pt}, color=CurveGold, line width=0.4pt]
-    (1.22,4.6) -- (1.22,3.45) node[midway, right=3pt, annot, color=CurveGold] {$\Delta Y$};
+    (0,4.68) -- (1.15,4.68) node[midway, above=3pt, annot, text=CurveGold] {$\Delta X$};
+  \draw[decorate, decoration={brace, amplitude=3pt}, color=CurveGold, line width=0.4pt]
+    (1.22,4.6) -- (1.22,3.45) node[midway, right=3pt, annot, text=CurveGold] {$\Delta Y$};
 \end{tikzpicture}%
 }{%
 \textbf{\color{CurveNavy}Constant opportunity cost:}\\[\EconFigVsepStd]
@@ -1224,18 +1224,18 @@ A shift in the PPC occurs when there is a change in the \emph{quantity} or \emph
   \begin{scope}
     \clip plot[domain=0:4.0, samples=80] (\x, {sqrt(16 - \x*\x)}) -- (4.0,0) -- (5.0,0) --
           plot[domain=5.0:0, samples=80] (\x, {sqrt(25 - \x*\x)}) -- cycle;
-    \fill[FillPositive, opacity=0.35] (0,0) rectangle (5.0,5.0);
+    \fill[FillPositive, opacity=0.25] (0,0) rectangle (5.0,5.0);
   \end{scope}
 
-  % Original PPC
+  % Original PPC (explicit closing segment guarantees it visually touches the x-axis)
   \draw[curve A, domain=0:4.0, samples=100]
-        plot (\x, {sqrt(16 - \x*\x)});
-  \node[curve label, color=CurveNavy] at (2.4, 3.55) {$\textit{PPC}_1$};
+        plot (\x, {sqrt(16 - \x*\x)}) -- (4.0,0);
+  \node[curve label, text=CurveNavy] at (2.15, 3.9) {$\textit{PPC}_1$};
 
-  % New PPC (outward)
+  % New PPC (outward; explicit closing segment guarantees it visually touches the x-axis)
   \draw[curve B, domain=0:5.0, samples=100]
-        plot (\x, {sqrt(25 - \x*\x)});
-  \node[curve label, color=CurveRose] at (3.3, 4.25) {$\textit{PPC}_2$};
+        plot (\x, {sqrt(25 - \x*\x)}) -- (5.0,0);
+  \node[curve label, text=CurveRose] at (3.3, 4.25) {$\textit{PPC}_2$};
 
   % Elegant outward arrows
   \foreach \a in {20,45,70} {
@@ -1536,7 +1536,7 @@ This is the single most important distinction in demand and supply analysis. A c
 
   % Original demand D1
   \draw[curve A] (0.4,5.0)--(5.2,0.3);
-  \node[curve label, color=CurveNavy, anchor=south west] at (4.95,0.95) {$D_1$};
+  \node[curve label, text=CurveNavy, anchor=south west] at (4.95,0.95) {$D_1$};
 
   % Points A and B on D1 (movement along curve)
   % D1: (0.4,5.0)→(5.2,0.3), slope=−0.9792. At x=1.5: y=3.92. At x=2.8: y=2.65
@@ -1545,15 +1545,15 @@ This is the single most important distinction in demand and supply analysis. A c
   \node[econ point] at (2.8,2.65) {};
   \node[axis label, left, font=\small] at (2.68,2.65) {B};
   \draw[shift arrow, color=CurveSage] (1.62,3.80)--(2.68,2.77);
-  \node[annot, color=CurveSage, font=\footnotesize\itshape] at (1.35,2.85) {Extension};
+  \node[annot, text=CurveSage, font=\footnotesize\itshape] at (1.35,2.85) {Extension};
 
   % Shifted demand D2
   \draw[curve B shift] (1.5,5.0)--(5.6,0.9);
-  \node[curve label, color=CurveRose, anchor=south west] at (5.25,1.45) {$D_2$};
+  \node[curve label, text=CurveRose, anchor=south west] at (5.25,1.45) {$D_2$};
 
-  % Shift arrow
-  \draw[shift arrow] (2.6,1.8)--(3.7,1.8);
-  \node[annot accent, below] at (3.15,1.7) {Shift};
+  % Shift arrow -- spans from D1 to D2 at the same height
+  \draw[shift arrow] (3.36,2.1)--(4.4,2.1);
+  \node[annot accent, below] at (3.88,2.0) {Shift};
 \end{tikzpicture}%
 }{%
 \textbf{\color{NavyPrimary}Reading the diagram:}\\[\EconFigVsepTight]
@@ -1651,13 +1651,13 @@ On a straight-line downward-sloping demand curve, PED \emph{varies} along its le
 
   % Relatively inelastic demand (steep)
   \draw[curve A] (1.4,5.2)--(2.9,0.3);
-  \node[curve label, color=CurveNavy, font=\small\itshape, anchor=west]
-    at (2.55,0.92) {$D_{\text{inelastic}}$};
+  \node[curve label, text=CurveNavy, font=\small\itshape, anchor=east]
+    at (2.3,0.95) {$D_{\text{inelastic}}$};
 
   % Relatively elastic demand (shallow)
   \draw[curve B] (0.3,4.5)--(5.3,1.0);
-  \node[curve label, color=CurveRose, font=\small\itshape, anchor=west]
-    at (4.85,1.35) {$D_{\text{elastic}}$};
+  \node[curve label, text=CurveRose, font=\small\itshape, anchor=west]
+    at (3.5,2.65) {$D_{\text{elastic}}$};
 
   % Common price levels
   \draw[guide line] (0,1.8)--(5.3,1.8);
@@ -1678,8 +1678,8 @@ On a straight-line downward-sloping demand curve, PED \emph{varies} along its le
   % At P₁=1.8: x=2.91/0.7=4.16. At P₂=3.2: x=1.51/0.7=2.16.
   \draw[guide line, color=CurveRose!50] (4.16,0)--(4.16,1.8);
   \draw[guide line, color=CurveRose!50] (2.16,0)--(2.16,3.2);
-  \node[tick label, below, color=CurveRose, font=\small] at (2.06,-0.35) {$Q_2'$};
-  \node[tick label, below, color=CurveRose, font=\small] at (4.26,-0.35) {$Q_1'$};
+  \node[tick label, below, text=CurveRose, font=\small] at (2.06,-1.0) {$Q_2'$};
+  \node[tick label, below, text=CurveRose, font=\small] at (4.26,-0.35) {$Q_1'$};
 \end{tikzpicture}%
 }{%
 \textbf{\color{CurveNavy}Same price rise $P_1 \to P_2$:}\\[\EconFigVsepStd]
@@ -1689,7 +1689,7 @@ On a straight-line downward-sloping demand curve, PED \emph{varies} along its le
 }
 \end{diagrambox}
 
-\begin{diagrambox}[Figure V -- PED Varies Along a Straight-Line Demand Curve]
+\begin{diagrambox}[Figure Vb -- PED Varies Along a Straight-Line Demand Curve]
 \diagramwithtext{%
 \begin{tikzpicture}[scale=1.0, baseline=(current bounding box.center)]
   % Axes
@@ -1705,12 +1705,12 @@ On a straight-line downward-sloping demand curve, PED \emph{varies} along its le
   \node[annot accent, font=\small\bfseries, anchor=west] at (3.15,2.8) {PED $= 1$};
 
   % Upper half: Elastic zone label — left of curve, clear space
-  \node[axis label, font=\small\bfseries, color=CurveNavy, align=center]
-    at (1.0,4.0) {Elastic\\[-1pt]{\footnotesize(PED $> 1$)}};
+  \node[axis label, font=\small\bfseries, text=CurveNavy, align=center]
+    at (0.65,3.65) {Elastic\\[-1pt]{\footnotesize(PED $> 1$)}};
 
   % Lower half: Inelastic zone label — right of curve, clear space
-  \node[axis label, font=\small\bfseries, color=CurveNavy, align=center]
-    at (4.6,1.6) {Inelastic\\[-1pt]{\footnotesize(PED $< 1$)}};
+  \node[axis label, font=\small\bfseries, text=CurveNavy, align=center]
+    at (5.0,2.0) {Inelastic\\[-1pt]{\footnotesize(PED $< 1$)}};
 
   % Zone context is conveyed by the Elastic / Inelastic labels
   % and the accompanying text explanation — no axis annotations needed.
@@ -1886,7 +1886,7 @@ Perfectly Elastic & PES $= \infty$ & Firms supply any amount at one price. Horiz
 \end{tabular}
 \end{tcolorbox}
 
-\begin{diagrambox}[Figure VI -- Price Elasticity of Supply: The Axis-Intercept Rule]
+\begin{diagrambox}[Figure VIa -- Price Elasticity of Supply: The Axis-Intercept Rule]
 
 \textbf{\small\color{CurveNavy} Panel A: Which axis does the supply curve cross?}
 
@@ -1900,15 +1900,15 @@ Perfectly Elastic & PES $= \infty$ & Firms supply any amount at one price. Horiz
 
   % S1: Inelastic — cuts Q-axis (steepest curve)
   \draw[curve A] (1.2,0.15)--(4.8,5.3);
-  \node[curve label, color=CurveNavy, anchor=south] at (4.9,5.3) {$S_1$};
+  \node[curve label, text=CurveNavy, anchor=south] at (4.9,5.3) {$S_1$};
 
   % S2: Elastic — cuts P-axis (medium slope)
   \draw[curve B] (0,1.0)--(5.8,4.85);
-  \node[curve label, color=CurveRose, anchor=south west] at (5.85,4.7) {$S_2$};
+  \node[curve label, text=CurveRose, anchor=south west] at (5.85,4.7) {$S_2$};
 
   % S3: Unit elastic — through origin (shallowest)
   \draw[curve C] (0,0)--(6.5,4.1);
-  \node[curve label, color=CurveSage, anchor=west] at (6.55,4.0) {$S_3$};
+  \node[curve label, text=CurveSage, anchor=west] at (6.55,4.0) {$S_3$};
 
   % Mark intercepts with visible dots
   \node[econ point] at (1.2,0) {};
@@ -1917,22 +1917,22 @@ Perfectly Elastic & PES $= \infty$ & Firms supply any amount at one price. Horiz
 
   % Annotations — placed in clear white space, well separated
   % S1 annotation: bottom-right area (below S3)
-  \node[annot, color=CurveNavy, align=left] at (4.8,0.7)
+  \node[annot, text=CurveNavy, align=left] at (4.8,0.7)
     {cuts Q-axis $\Rightarrow$ \textbf{inelastic}};
   \draw[densely dotted, color=CurveNavy!50, line width=0.3pt]
     (3.6,0.6)--(1.5,0.15);
 
-  % S2 annotation: top-left area (above all curves)
-  \node[annot, color=CurveRose, align=left] at (1.2,4.8)
+  % S2 annotation: top-left area (above all curves), clear of the y-axis
+  \node[annot, text=CurveRose, align=left, anchor=west] at (1.3,4.8)
     {cuts P-axis $\Rightarrow$ \textbf{elastic}};
   \draw[densely dotted, color=CurveRose!50, line width=0.3pt]
-    (0.9,4.5)--(0.15,1.2);
+    (1.35,4.65)--(0.15,1.2);
 
-  % S3 annotation: bottom-centre area
-  \node[annot, color=CurveSage, align=left] at (2.4,0.7)
+  % S3 annotation: clear of S1 and S3, well below both curves
+  \node[annot, text=CurveSage, align=left] at (3.0,0.2)
     {origin $\Rightarrow$ PES $= 1$};
   \draw[densely dotted, color=CurveSage!50, line width=0.3pt]
-    (1.6,0.6)--(0.2,0.15);
+    (2.2,0.32)--(0.2,0.13);
 \end{tikzpicture}%
 }{%
 \textbf{\color{CurveNavy}The axis-intercept rule:}\\[\EconFigVsepStd]
@@ -1952,29 +1952,30 @@ PES $= 1$ at every point.\\[\EconFigVsepWide]
   % Axes
   \draw[econ axis] (0,0)--(5.6,0);
   \draw[econ axis] (0,0)--(0,5.6);
-  \econAxisNameLabels{5.6}{Quantity}{5.6}{Price};
+  \node[axis label, anchor=north, inner sep=2.2pt] at (2.8,-0.65) {Quantity};
+  \node[axis label, anchor=south, rotate=90, inner sep=2.2pt] at (-0.75,4.3) {Price};
 
   % Steep curve through origin
   \draw[curve A] (0,0)--(2.5,5.0);
-  \node[curve label, color=CurveNavy] at (2.7,5.1) {$S_{\text{steep}}$};
+  \node[curve label, text=CurveNavy, anchor=south west] at (2.6,5.05) {$S_{\text{steep}}$};
 
   % Shallow curve through origin
   \draw[curve B] (0,0)--(5.0,2.5);
-  \node[curve label, color=CurveRose] at (5.1,2.2) {$S_{\text{shallow}}$};
+  \node[curve label, text=CurveRose, anchor=west] at (5.05,2.55) {$S_{\text{shallow}}$};
 
   % Point on steep curve (higher price)
   \node[econ point] at (1.25,2.5) {};
   \draw[guide line] (1.25,2.5)--(1.25,0);
-  \node[tick label, below] at (1.25,-0.25) {$Q_A$};
+  \node[tick label, below] at (1.25,-0.18) {$Q_A$};
   \draw[guide line] (1.25,2.5)--(0,2.5);
-  \node[tick label, left] at (-0.25,2.5) {$P_A$};
+  \node[tick label, left] at (-0.15,2.5) {$P_A$};
 
   % Point on shallow curve (lower price)
   \node[econ point accent] at (2.5,1.25) {};
   \draw[guide line, color=CurveRose!40] (2.5,1.25)--(2.5,0);
-  \node[tick label, color=CurveRose, below] at (2.5,-0.25) {$Q_B$};
+  \node[tick label, text=CurveRose, below] at (2.5,-0.18) {$Q_B$};
   \draw[guide line, color=CurveRose!40] (2.5,1.25)--(0,1.25);
-  \node[tick label, color=CurveRose, left] at (-0.25,1.25) {$P_B$};
+  \node[tick label, text=CurveRose, left] at (-0.15,1.25) {$P_B$};
 \end{tikzpicture}%
 }{%
 \textbf{\color{CurveNavy}A popular A Level trap:}\\[\EconFigVsepStd]
@@ -2074,11 +2075,11 @@ A state where Qd $\neq$ Qs. The price mechanism automatically corrects this:
 
   % Demand curve
   \draw[curve A] (0.5,5.3)--(5.5,0.4);
-  \node[curve label, color=CurveNavy, anchor=south west] at (4.95,1.05) {$D$};
+  \node[curve label, text=CurveNavy, anchor=south west] at (4.95,1.05) {$D$};
 
   % Supply curve
   \draw[curve C] (0.5,0.4)--(5.5,5.3);
-  \node[curve label, color=CurveSage, anchor=west] at (5.6,5.3) {$S$};
+  \node[curve label, text=CurveSage, anchor=west] at (5.6,5.3) {$S$};
 
   % Equilibrium
   \node[econ point accent] at (3.0,2.85) {};
@@ -2090,18 +2091,18 @@ A state where Qd $\neq$ Qs. The price mechanism automatically corrects this:
   % Price above equilibrium -- surplus
   % D at P=4.3: −0.98x+5.79=4.3 → x=1.52. S at P=4.3: 0.98x−0.09=4.3 → x=4.48
   \draw[line width=0.5pt, color=CurveRose, densely dashed] (0,4.3)--(5.8,4.3);
-  \node[annot, color=CurveRose, right, font=\small] at (5.8,4.3) {$P_{\text{high}}$};
+  \node[annot, text=CurveRose, right, font=\small] at (5.8,4.3) {$P_{\text{high}}$};
   \draw[guide line, color=CurveRose!40] (1.52,4.3)--(1.52,0);
-  \node[tick label, color=CurveRose, below, font=\small] at (1.52,-0.15) {$Q_d$};
+  \node[tick label, text=CurveRose, below, font=\small] at (1.52,-0.15) {$Q_d$};
   \draw[guide line, color=CurveRose!40] (4.48,4.3)--(4.48,0);
-  \node[tick label, color=CurveRose, below, font=\small] at (4.48,-0.15) {$Q_s$};
+  \node[tick label, text=CurveRose, below, font=\small] at (4.48,-0.15) {$Q_s$};
   \draw[{Stealth[length=4pt]}-{Stealth[length=4pt]}, color=CurveRose, line width=0.5pt] (1.62,0.65)--(4.38,0.65);
-  \node[annot, color=CurveRose, font=\footnotesize\bfseries] at (3.0,0.4) {surplus\enspace$\Rightarrow$\enspace P falls};
+  \node[annot, text=CurveRose, font=\footnotesize\bfseries] at (3.0,0.4) {surplus\enspace$\Rightarrow$\enspace P falls};
 
   % Price below equilibrium -- shortage
   \draw[line width=0.5pt, color=CurveNavy, densely dashed] (0,1.5)--(5.8,1.5);
-  \node[annot, color=CurveNavy, right, font=\small] at (5.8,1.5) {$P_{\text{low}}$};
-  \node[annot, color=CurveNavy, font=\footnotesize\bfseries] at (3.0,5.0) {shortage\enspace$\Rightarrow$\enspace P rises};
+  \node[annot, text=CurveNavy, right, font=\small] at (5.8,1.5) {$P_{\text{low}}$};
+  \node[annot, text=CurveNavy, font=\footnotesize\bfseries] at (3.0,5.0) {shortage\enspace$\Rightarrow$\enspace P rises};
 \end{tikzpicture}%
 }{%
 \textbf{\color{NavyPrimary}Reading the diagram:}\\[\EconFigVsepTight]
@@ -2203,18 +2204,18 @@ A farmer would accept \$5 per bag of potatoes to cover costs, but the market pri
   \econAxisNameLabels{5.6}{Quantity}{5.6}{Price};
 
   % CS triangle (ice blue)
-  \fill[FillPrimary, opacity=0.6] (0,4.8)--(2.0,2.8)--(0,2.8)--cycle;
+  \fill[FillPrimary, opacity=0.32] (0,4.8)--(2.0,2.8)--(0,2.8)--cycle;
 
   % PS triangle (sand wash)
-  \fill[FillGold, opacity=0.6] (0,0.8)--(2.0,2.8)--(0,2.8)--cycle;
+  \fill[FillGold, opacity=0.32] (0,0.8)--(2.0,2.8)--(0,2.8)--cycle;
 
   % Demand curve
   \draw[curve A] (0.0,4.8)--(4.8,0.0);
-  \node[curve label, color=CurveNavy, anchor=west] at (4.9,0.05) {$D$};
+  \node[curve label, text=CurveNavy, anchor=west] at (4.9,0.05) {$D$};
 
   % Supply curve
   \draw[curve C] (0.0,0.8)--(4.3,5.1);
-  \node[curve label, color=CurveSage, anchor=south west] at (4.2,5.0) {$S$};
+  \node[curve label, text=CurveSage, anchor=south west] at (4.2,5.0) {$S$};
 
   % Equilibrium
   \node[econ point accent] at (2.0,2.8) {};
@@ -2224,8 +2225,8 @@ A farmer would accept \$5 per bag of potatoes to cover costs, but the market pri
   \node[tick label, left] at (-0.15,2.8) {$P^*$};
 
   % Region labels
-  \node[axis label, font=\small\bfseries, color=CurveNavy] at (0.6,3.6) {CS};
-  \node[axis label, font=\small\bfseries, color=CurveGold] at (0.6,2.0) {PS};
+  \node[axis label, font=\small\bfseries, text=CurveNavy] at (0.6,3.6) {CS};
+  \node[axis label, font=\small\bfseries, text=CurveGold] at (0.6,2.0) {PS};
 \end{tikzpicture}%
 }{%
 \textbf{\color{CurveNavy}Consumer Surplus (CS):}\\[\EconFigVsepTight]
@@ -2437,26 +2438,26 @@ A \textbf{fixed monetary amount} of tax per unit sold (e.g.\ \pounds2 per bottle
   \econAxisNameLabels{5.0}{Quantity}{5.0}{Price};
 
   % Tax revenue rectangle (from Q_2 at P_net to Q_2 at P_consumer)
-  \fill[FillPrimary,opacity=0.6] (0,2.25) rectangle (2.25,3.25);
-  \node[region label, color=AnnotGray, align=center, font=\scriptsize\bfseries] at (1.1,2.75) {Tax\\Revenue};
+  \fill[FillPrimary,opacity=0.32] (0,2.25) rectangle (2.25,3.25);
+  \node[region label, text=AnnotGray, font=\scriptsize\bfseries] at (1.1,2.48) {Tax Revenue};
 
   % DWL triangle (from Q_2 to Q_1, bounded by D and S1)
-  \fill[FillNegative,opacity=0.5] (2.25,3.25) -- (2.75,2.75) -- (2.25,2.25) -- cycle;
-  % DWL label — outside the small triangle, with leader line
-  \node[region label, color=CurveDanger, anchor=west] at (3.3,3.5) {DWL};
-  \draw[densely dotted, color=CurveDanger!50, line width=0.3pt] (3.25,3.45)--(2.5,2.95);
+  \fill[FillNegative,opacity=0.32] (2.25,3.25) -- (2.75,2.75) -- (2.25,2.25) -- cycle;
+  % DWL label — clear of S1/S2, with leader line to the triangle
+  \node[region label, text=CurveDanger, anchor=west] at (3.6,4.1) {DWL};
+  \draw[densely dotted, color=CurveDanger!50, line width=0.3pt] (3.55,4.0)--(2.5,2.95);
 
   % Original supply: P = Q (trimmed to axis bounds)
   \draw[curve A] (0.5,0.5)--(4.8,4.8);
-  \node[curve label, color=CurveNavy] at (4.95,4.8) {$S_1$};
+  \node[curve label, text=CurveNavy] at (4.95,4.8) {$S_1$};
 
   % Tax-shifted supply: P = Q + 1.0 (trimmed so top stays within axes)
   \draw[curve B shift] (0.5,1.5)--(3.8,4.8);
-  \node[curve label, color=CurveRose] at (3.95,4.8) {$S_2$};
+  \node[curve label, text=CurveRose] at (3.95,4.8) {$S_2$};
 
   % Demand curve: P = 5.5 - Q (trimmed to axis bounds)
   \draw[curve D] (0.5,5.0)--(4.8,0.7);
-  \node[curve label, color=CurveGold] at (4.95,0.7) {$D$};
+  \node[curve label, text=CurveGold] at (4.95,0.7) {$D$};
 
   % Original equilibrium E1: Q=2.75, P=2.75
   \node[econ point] at (2.75,2.75) {};
@@ -2478,7 +2479,7 @@ A \textbf{fixed monetary amount} of tax per unit sold (e.g.\ \pounds2 per bottle
 
   % Tax per unit brace
   \draw[decorate,decoration={brace,amplitude=4pt,mirror},color=CurveRose, line width=0.6pt]
-        (2.35,2.25)--(2.35,3.25) node[midway,right,xshift=3pt,annot,color=CurveRose]{Tax};
+        (2.35,2.25)--(2.35,3.25) node[midway,right,xshift=20pt,annot,text=CurveRose]{Tax};
 \end{tikzpicture}%
 }{%
 \textbf{\color{CurveNavy}Reading the diagram:}\\[\EconFigVsepTight]
@@ -2536,33 +2537,33 @@ A \textbf{per-unit payment from the government to producers}, designed to lower 
 \end{tcolorbox}
 
 
-\begin{diagrambox}[Effect of a Subsidy on Market Price and Quantity]
+\begin{diagrambox}[Figure IXb -- Effect of a Subsidy on Market Price and Quantity]
 \diagramwithtext{%
 \begin{tikzpicture}[scale=0.92]
   \begin{axis}[
     econ chart,
     width=8.0cm, height=7.0cm,
     xmax=100, ymax=100,
-    xlabel={\small Quantity},
-    ylabel={\small Price},
     xtick={50, 60}, xticklabels={$Q_1$, $Q_2$},
     ytick={40, 50, 60}, yticklabels={$P_2$, $P_1$, $P_s$},
   ]
     % Consumer benefit shading: trapezoid from (50,50) to (60,40) and back
-    \fill[FillPrimary, opacity=0.5]
+    \fill[FillPrimary, opacity=0.32]
       (axis cs:0,50) -- (axis cs:50,50) -- (axis cs:60,40) -- (axis cs:0,40) -- cycle;
     % Producer benefit shading: trapezoid from (50,50) to (60,60) and back
-    \fill[FillGold, opacity=0.5]
+    \fill[FillGold, opacity=0.32]
       (axis cs:0,50) -- (axis cs:50,50) -- (axis cs:60,60) -- (axis cs:0,60) -- cycle;
+    \node[axis label, anchor=north] at (axis cs:50,-8) {Quantity};
+    \node[axis label, anchor=south, rotate=90] at (axis cs:-14,50) {Price};
     % Demand curve: P = -Q + 100
     \addplot[curve primary, domain=5:90] {-x + 100};
-    \node[curve label, color=CurveNavy, anchor=west] at (axis cs:58,38) {$D$};
+    \node[curve label, text=CurveNavy, anchor=west] at (axis cs:58,38) {$D$};
     % Original supply: P = Q
     \addplot[curve accent, domain=5:90] {x};
-    \node[curve label, color=CurveGold, anchor=south west] at (axis cs:82,93) {$S_1$};
+    \node[curve label, text=CurveGold, anchor=south west] at (axis cs:82,93) {$S_1$};
     % New supply after subsidy: P = Q - 20
     \addplot[curve accent shift, domain=25:90] {x - 20};
-    \node[curve label, color=CurveGold] at (axis cs:88,48) {$S_2$};
+    \node[curve label, text=CurveGold] at (axis cs:88,48) {$S_2$};
     % Guide projections
     \addplot[guide projection] coordinates {(50,0)(50,50)(0,50)};
     \addplot[guide projection] coordinates {(60,0)(60,40)(0,40)};
@@ -2572,11 +2573,11 @@ A \textbf{per-unit payment from the government to producers}, designed to lower 
     % Subsidy arrow from consumer price (40) to producer price (60)
     \draw[{Stealth[length=4pt]}-{Stealth[length=4pt]}, line width=0.6pt, color=CurveRose]
       (axis cs:6,40) -- (axis cs:6,60);
-    \node[annot, color=CurveRose] at (axis cs:5,50) {Subsidy};
+    \node[annot, text=CurveRose, anchor=east] at (axis cs:5,50) {Subsidy};
     % Region labels
-    \node[annot, color=AnnotGray] at (axis cs:28,45) {Consumer benefit};
-    \node[annot, color=AnnotGray] at (axis cs:25,55) {Producer benefit};
-    \node[annot, color=AnnotGray, align=center] at (axis cs:75,80)
+    \node[annot] at (axis cs:22,44) {Consumer benefit};
+    \node[annot] at (axis cs:22,56) {Producer benefit};
+    \node[annot, align=center] at (axis cs:75,80)
       {Total govt.\ cost\\$= 20 \times 60 = 1200$};
   \end{axis}
 \end{tikzpicture}%
@@ -2613,10 +2614,10 @@ The government provides certain goods and services \emph{free at the point of us
   \econAxisNameLabels{5.2}{Q}{5.2}{P};
   % Supply curve
   \draw[curve A] (0.5,0.5)--(4.5,4.5);
-  \node[curve label, color=CurveNavy, anchor=south west] at (4.4,4.5) {$S$};
+  \node[curve label, text=CurveNavy, anchor=south west] at (4.4,4.5) {$S$};
   % Demand curve
   \draw[curve D] (0.5,4.5)--(4.5,0.5);
-  \node[curve label, color=CurveGold, anchor=north west] at (4.4,0.6) {$D$};
+  \node[curve label, text=CurveGold, anchor=north west] at (4.4,0.6) {$D$};
   % Equilibrium point
   \node[econ point] at (2.5,2.5) {};
   \draw[guide line] (2.5,2.5)--(0,2.5);
@@ -2625,14 +2626,16 @@ The government provides certain goods and services \emph{free at the point of us
   \node[tick label, below] at (2.5,-0.25) {$Q^*$};
   % Maximum price line (below equilibrium)
   \draw[price floor, color=CurveRose] (0,1.4)--(4.6,1.4);
-  \node[annot, color=CurveRose, anchor=west] at (4.65,1.4) {$P_{\max}$};
+  \node[annot, text=CurveRose, anchor=west] at (4.65,1.4) {$P_{\max}$};
   % Shortage: Qd > Qs at Pmax
   \node[econ point, minimum size=3.5pt] at (1.4,1.4) {};
   \node[econ point, minimum size=3.5pt] at (3.6,1.4) {};
+  \draw[guide line] (1.4,1.4)--(1.4,0.75);
+  \draw[guide line] (3.6,1.4)--(3.6,0.75);
   \draw[{Stealth}-{Stealth}, color=CurveRose, line width=0.6pt] (1.4,0.7)--(3.6,0.7);
-  \node[annot, color=CurveRose, font=\small\bfseries] at (2.5,0.95) {SHORTAGE};
+  \node[annot, text=CurveRose, font=\small\bfseries] at (2.5,0.95) {SHORTAGE};
   % Title
-  \node[annot, color=CurveRose, font=\small\bfseries] at (2.5,4.8) {Maximum Price};
+  \node[annot, text=CurveRose, font=\small\bfseries] at (2.5,4.8) {Maximum Price};
   \end{scope}
 \end{tikzpicture}%
 }{%
@@ -2644,10 +2647,10 @@ The government provides certain goods and services \emph{free at the point of us
   \econAxisNameLabels{5.2}{Q}{5.2}{P};
   % Supply curve
   \draw[curve A] (0.5,0.5)--(4.5,4.5);
-  \node[curve label, color=CurveNavy, anchor=south west] at (4.4,4.5) {$S$};
+  \node[curve label, text=CurveNavy, anchor=south west] at (4.4,4.5) {$S$};
   % Demand curve
   \draw[curve D] (0.5,4.5)--(4.5,0.5);
-  \node[curve label, color=CurveGold, anchor=north west] at (4.4,0.6) {$D$};
+  \node[curve label, text=CurveGold, anchor=north west] at (4.4,0.6) {$D$};
   % Equilibrium point
   \node[econ point] at (2.5,2.5) {};
   \draw[guide line] (2.5,2.5)--(0,2.5);
@@ -2656,14 +2659,16 @@ The government provides certain goods and services \emph{free at the point of us
   \node[tick label, below] at (2.5,-0.25) {$Q^*$};
   % Minimum price line (above equilibrium)
   \draw[price floor] (0,3.6)--(4.6,3.6);
-  \node[annot, color=CurveDanger, anchor=west] at (4.65,3.6) {$P_{\min}$};
+  \node[annot, text=CurveDanger, anchor=west] at (4.65,3.6) {$P_{\min}$};
   % Surplus: Qs > Qd at Pmin
   \node[econ point, minimum size=3.5pt] at (1.4,3.6) {};
   \node[econ point, minimum size=3.5pt] at (3.6,3.6) {};
+  \draw[guide line] (1.4,3.6)--(1.4,4.1);
+  \draw[guide line] (3.6,3.6)--(3.6,4.1);
   \draw[{Stealth}-{Stealth}, color=CurveDanger, line width=0.6pt] (1.4,4.15)--(3.6,4.15);
-  \node[annot, color=CurveDanger, font=\small\bfseries] at (2.5,4.4) {SURPLUS};
+  \node[annot, text=CurveDanger, font=\small\bfseries] at (2.5,4.4) {SURPLUS};
   % Title
-  \node[annot, color=CurveDanger, font=\small\bfseries] at (2.5,5.0) {Minimum Price};
+  \node[annot, text=CurveDanger, font=\small\bfseries] at (2.5,5.0) {Minimum Price};
   \end{scope}
 \end{tikzpicture}%
 }
@@ -2705,7 +2710,7 @@ Buffer stocks are used primarily for agricultural commodities (wheat, coffee, co
 \end{tcolorbox}
 
 
-\begin{diagrambox}[Buffer Stock Scheme -- Price Stabilisation]
+\begin{diagrambox}[Figure Xb -- Buffer Stock Scheme: Price Stabilisation]
 \diagramwithtext{%
 \begin{tikzpicture}[scale=1.0, baseline=(current bounding box.center)]
   % Econ axis
@@ -2713,27 +2718,27 @@ Buffer stocks are used primarily for agricultural commodities (wheat, coffee, co
   \draw[econ axis] (0,0)--(0,6.3);
   \econAxisNameLabels{6.3}{Quantity}{6.3}{Price};
   % Demand curve (curve D - stable)
-  \draw[curve D] (0.5,5.5)--(5.5,0.5) node[curve label, color=CurveGold, right]{$D$};
+  \draw[curve D] (0.5,5.5)--(5.5,0.5) node[curve label, text=CurveGold, right]{$D$};
   % Supply poor harvest (curve B)
   \draw[curve B] (0.2,1.5)--(4.5,5.8);
-  \node[curve label, color=CurveRose, right] at (4.2,5.5) {$S_{\text{poor}}$};
+  \node[curve label, text=CurveRose, anchor=west] at (4.6,5.85) {$S_{\text{poor}}$};
   % Supply good harvest (curve A)
   \draw[curve A] (1.5,0.2)--(5.8,4.5);
-  \node[curve label, color=CurveNavy, right] at (5.6,4.2) {$S_{\text{good}}$};
+  \node[curve label, text=CurveNavy, anchor=west] at (6.0,4.85) {$S_{\text{good}}$};
   % Normal supply (curve D shift - dashed)
   \draw[curve D shift] (0.8,0.8)--(5.2,5.2);
-  \node[curve label, color=AnnotGray, right] at (4.9,5.0) {$S_{\text{normal}}$};
+  \node[curve label, text=AnnotGray, anchor=west] at (5.3,5.3) {$S_{\text{normal}}$};
   % Ceiling price (CurveRose dashed)
   \draw[price floor, color=CurveRose] (0,4.2)--(6.0,4.2);
-  \node[annot, color=CurveRose] at (5.5,4.5) {$P_{\text{ceiling}}$};
+  \node[annot, text=CurveRose] at (5.5,4.5) {$P_{\text{ceiling}}$};
   % Floor price (CurveNavy dashed)
   \draw[price floor, color=CurveNavy] (0,1.8)--(6.0,1.8);
-  \node[annot, color=CurveNavy] at (5.4,1.5) {$P_{\text{floor}}$};
+  \node[annot, text=CurveNavy] at (5.4,1.5) {$P_{\text{floor}}$};
   % Target band shading (FillGold)
-  \fill[FillGold,opacity=0.4] (0,1.8) rectangle (6.0,4.2);
-  \node[region label, color=AnnotGray, align=center] at (1.5,3.0) {Target\\band};
+  \fill[FillGold,opacity=0.25] (0,1.8) rectangle (6.0,4.2);
+  \node[region label, text=AnnotGray, align=center] at (4.5,2.3) {Target\\band};
   % Annotations
-  \node[annot, align=left] at (0.5,5.5) {Poor harvest: sells};
+  \node[annot, align=left] at (0.5,5.85) {Poor harvest: sells};
   \node[annot, align=left] at (3.5,0.6) {Good harvest: buys};
 \end{tikzpicture}%
 }{%
@@ -2821,23 +2826,23 @@ Real-world values: Sweden $\approx 0.25$ (relatively equal); South Africa $\appr
 
   % Line of perfect equality (curve D dashed)
   \draw[curve D shift] (0,0)--(4.8,4.8);
-  \node[curve label, color=CurveGold] at (5.0,4.6) {Equality};
+  \node[curve label, text=CurveGold, anchor=west] at (4.9,4.9) {Equality};
 
   % Lorenz curve area (FillPrimary)
-  \fill[FillPrimary,opacity=0.5]
+  \fill[FillPrimary,opacity=0.32]
         (0,0) .. controls (1.4,0.4) and (2.8,1.4) .. (4.8,4.8)
         -- (0,0) -- cycle;
   % Lorenz curve (curve B)
   \draw[curve B, line width=1.1pt]
         (0,0) .. controls (1.4,0.4) and (2.8,1.4) .. (4.8,4.8);
-  \node[curve label, color=CurveRose, anchor=west] at (3.05,0.55) {Lorenz};
+  \node[curve label, text=CurveRose, anchor=west] at (3.05,0.55) {Lorenz};
 
   % Area labels
-  \node[region label, color=AnnotGray] at (2.2,3.0) {A};
-  \node[region label, color=CurveRose] at (3.2,1.2) {B};
+  \node[region label, text=CurveGold] at (2.2,3.0) {A};
+  \node[region label, text=CurveRose] at (3.2,1.2) {B};
 
   % Gini formula
-  \node[annot] at (3.8,3.8) {Gini $= \frac{A}{A+B}$};
+  \node[annot] at (3.9,3.0) {Gini $= \frac{A}{A+B}$};
 
   % Tick marks and labels
   \foreach \x/\l in {1.2/25, 2.4/50, 3.6/75, 4.8/100}
@@ -3165,22 +3170,23 @@ Income or corporation tax cut & Income or corporation tax rise \\
   \begin{axis}[econ chart,
  width=8cm, height=7cm, xmin=0, xmax=5.6, ymin=0, ymax=5.4,
     xlabel={\small Real GDP},
-    ylabel={\small Price Level}]
+    ylabel={\small Price Level},
+    xtick=\empty, ytick=\empty]
     % LRAS (vertical)
     \addplot[guide line, very thick] coordinates {(3.8,0.2)(3.8,5.2)};
-    \node[curve label, AxisCharcoal!70] at (4.1,5.0) {$LRAS$};
+    \node[curve label, text=AxisCharcoal!70] at (4.1,5.0) {$LRAS$};
 
     % SRAS (upward sloping)
     \addplot[curve A, thick] coordinates {(0.5,0.6)(5.2,5.0)};
-    \node[curve label, CurveNavy] at (5.3,4.8) {$SRAS$};
+    \node[curve label, text=CurveNavy] at (5.3,4.8) {$SRAS$};
 
     % AD1 (original)
     \addplot[curve accent, thick] coordinates {(0.6,5.0)(5.0,0.6)};
-    \node[curve label, CurveGold, anchor=west] at (4.35,0.95) {$AD_1$};
+    \node[curve label, text=CurveGold] at (2.45,3.65) {$AD_1$};
 
     % AD2 (shifted right)
     \addplot[curve accent shift, thick] coordinates {(1.8,5.0)(5.4,1.4)};
-    \node[curve label, CurveGold] at (5.5,1.2) {$AD_2$};
+    \node[curve label, text=CurveGold, anchor=west] at (5.45,1.55) {$AD_2$};
 
     % Equilibrium E1
     % SRAS: y = 0.936x + 0.132; AD1: y = -x + 5.6 → x=2.82, y=2.78
@@ -3196,13 +3202,13 @@ Income or corporation tax cut & Income or corporation tax rise \\
     \addplot[econ point accent, mark=*] coordinates {(3.44,3.36)};
     \node[annot accent, above left] at (3.34,3.46) {$E_2$};
     \addplot[guide projection] coordinates {(3.44,0)(3.44,3.36)};
-    \node[tick label, CurveGold, below] at (3.44,-0.2) {$Y_2$};
+    \node[tick label, text=CurveGold, below] at (3.44,-0.2) {$Y_2$};
     \addplot[guide projection] coordinates {(0,3.36)(3.44,3.36)};
-    \node[tick label, CurveGold, left] at (-0.25,3.36) {$P_2$};
+    \node[tick label, text=CurveGold, left] at (-0.25,3.36) {$P_2$};
 
     % Shift arrow labeled with cause
     \draw[-{Stealth}, CurveGold, thick] (2.7,1.3)--(3.8,1.3);
-    \node[annot, CurveGold, below] at (3.25,1.05) {Higher consumer confidence};
+    \node[annot, text=CurveGold, below] at (3.25,1.05) {Higher consumer confidence};
   \end{axis}
 \end{tikzpicture}%
 
@@ -3531,19 +3537,19 @@ Real wage is \textbf{unchanged} -- the nominal rise was entirely eroded by infla
     xtick=\empty, ytick=\empty]
     % LRAS (vertical)
     \addplot[guide line, very thick] coordinates {(4.2,0)(4.2,5.5)};
-    \node[curve label, AxisCharcoal!70] at (4.5,5.3) {$LRAS$};
+    \node[curve label, text=AxisCharcoal!70, anchor=south] at (4.2,5.58) {$LRAS$};
 
     % SRAS (original)
     \addplot[curve A, thick] coordinates {(0.4,0.6)(5.2,5.2)};
-    \node[curve label, CurveNavy] at (5.3,5.0) {$SRAS$};
+    \node[curve label, text=CurveNavy, anchor=west] at (5.3,5.25) {$SRAS$};
 
     % AD1 (original)
     \addplot[curve accent, thick] coordinates {(0.6,5.2)(5.2,0.6)};
-    \node[curve label, CurveGold, anchor=west] at (4.45,0.95) {$AD_1$};
+    \node[curve label, text=CurveGold] at (2.3,4.15) {$AD_1$};
 
     % AD2 (shifted right)
     \addplot[curve accent shift, thick] coordinates {(1.8,5.2)(5.8,1.2)};
-    \node[curve label, CurveGold] at (5.6,1.3) {$AD_2$};
+    \node[curve label, text=CurveGold, anchor=west] at (5.55,1.85) {$AD_2$};
 
     % Equilibrium 1
     % SRAS: y = 0.958x + 0.217; AD1: y = -x + 5.8 → x=2.85, y=2.95
@@ -3558,15 +3564,15 @@ Real wage is \textbf{unchanged} -- the nominal rise was entirely eroded by infla
     \addplot[econ point, mark=*] coordinates {(3.46,3.54)};
     \addplot[guide projection] coordinates {(3.46,0)(3.46,3.54)};
     \addplot[guide projection] coordinates {(0,3.54)(3.46,3.54)};
-    \node[tick label, CurveGold, below] at (3.46,-0.2) {$Y_2$};
-    \node[tick label, CurveGold, left] at (-0.25,3.54) {$P_2$};
+    \node[tick label, text=CurveGold, below] at (3.46,-0.2) {$Y_2$};
+    \node[tick label, text=CurveGold, left] at (-0.25,3.54) {$P_2$};
 
     % Annotation
-    \node[annot, color=CurveRose, align=center] at (1.5,4.8) {$P_2 > P_1$\\Inflation};
+    \node[annot, text=CurveRose, align=center] at (1.5,4.8) {$P_2 > P_1$\\Inflation};
 
     % Shift arrow with cause
     \draw[-{Stealth}, CurveRose, thick] (2.8,1.2)--(4.0,1.2);
-    \node[annot, CurveRose, below] at (3.4,0.95) {Consumer \& investment spending up};
+    \node[annot, text=CurveRose, below] at (3.4,0.95) {Consumer \& investment spending up};
   \end{axis}
 \end{tikzpicture}%
 }{%
@@ -3590,19 +3596,19 @@ Real output rises (Y\textsubscript{1} $\to$ Y\textsubscript{2}) \& price level r
     xtick=\empty, ytick=\empty]
     % LRAS (vertical)
     \addplot[guide line, very thick] coordinates {(4.2,0)(4.2,5.5)};
-    \node[curve label, AxisCharcoal!70] at (4.5,5.3) {$LRAS$};
+    \node[curve label, text=AxisCharcoal!70] at (4.5,5.3) {$LRAS$};
 
     % SRAS1 (original)
     \addplot[curve primary, thick] coordinates {(0.4,0.6)(5.2,5.2)};
-    \node[curve label, CurveNavy] at (5.3,5.0) {$SRAS_1$};
+    \node[curve label, text=CurveNavy] at (5.3,5.0) {$SRAS_1$};
 
     % SRAS2 (shifted left/upward)
     \addplot[curve primary shift, thick] coordinates {(0.2,2.0)(4.0,5.8)};
-    \node[curve label, CurveNavy] at (3.5,5.7) {$SRAS_2$};
+    \node[curve label, text=CurveNavy] at (3.5,5.7) {$SRAS_2$};
 
     % AD (unchanged)
     \addplot[curve accent, thick] coordinates {(0.6,5.2)(5.2,0.6)};
-    \node[curve label, CurveGold, anchor=west] at (4.45,0.95) {$AD$};
+    \node[curve label, text=CurveGold] at (1.75,4.55) {$AD$};
 
     % Equilibrium 1: SRAS1∩AD: 0.9583x+0.217 = -x+5.8 → x=2.85, y=2.95
     \addplot[econ point, mark=*] coordinates {(2.85,2.95)};
@@ -3619,11 +3625,11 @@ Real output rises (Y\textsubscript{1} $\to$ Y\textsubscript{2}) \& price level r
     \node[tick label, left] at (-0.25,3.8) {$P_2$};
 
     % Annotation
-    \node[annot, CurveRose, align=center] at (4.4,1.5) {$P \uparrow$ and $Y \downarrow$:\\Stagflation};
+    \node[annot, text=CurveRose, align=center] at (4.4,1.5) {$P \uparrow$ and $Y \downarrow$:\\Stagflation};
 
     % Shift arrow with cause
     \draw[-{Stealth}, CurveRose, thick] (1.5,1.5)--(0.8,1.5);
-    \node[annot, CurveRose, below] at (1.15,1.25) {Rising input costs (oil, wages)};
+    \node[annot, text=CurveRose, below] at (1.15,1.25) {Rising input costs (oil, wages)};
   \end{axis}
 \end{tikzpicture}%
 }{%
@@ -3876,15 +3882,15 @@ Examples: progressive income tax and unemployment benefits.
     xtick=\empty, ytick=\empty]
     % SRAS
     \addplot[curve primary, thick, domain=20:90] {0.7*x+7};
-    \node[curve label, CurveNavy] at (88,72) {$SRAS$};
+    \node[curve label, text=CurveNavy] at (88,72) {$SRAS$};
 
     % AD1 (original)
     \addplot[curve accent, thick, domain=20:80] {-0.9*x+91};
-    \node[curve label, CurveGold] at (78,25) {$AD_1$};
+    \node[curve label, text=CurveGold] at (78,25) {$AD_1$};
 
     % AD2 (shifted right)
     \addplot[curve accent shift, thick, domain=35:95] {-0.9*x+111};
-    \node[curve label, CurveGold] at (90,32) {$AD_2$};
+    \node[curve label, text=CurveGold] at (90,32) {$AD_2$};
 
     % Equilibrium projections
     \addplot[guide projection] coordinates {(52.5,0)(52.5,43.75)};
@@ -3899,7 +3905,7 @@ Examples: progressive income tax and unemployment benefits.
 
     % Arrow with cause label
     \draw[-{Stealth}, CurveGold, thick] (55,60) -- (68,60);
-    \node[annot, CurveGold, above] at (61,65) {Increased G or lower T};
+    \node[annot, text=CurveGold, above] at (61,65) {Increased G or lower T};
   \end{axis}
 \end{tikzpicture}%
 }{%
@@ -4011,19 +4017,19 @@ Aims to \textbf{reduce AD} and control inflation -- used during a boom. Actions:
     xtick=\empty, ytick=\empty]
     % LRAS
     \addplot[guide line, very thick, dashed, domain=0:95] coordinates {(80,0)(80,95)};
-    \node[curve label, AxisCharcoal!70] at (83,90) {$LRAS$};
+    \node[curve label, text=AxisCharcoal!70] at (83,90) {$LRAS$};
 
     % SRAS
     \addplot[curve primary, thick, domain=15:100] {0.7*x+7};
-    \node[curve label, CurveNavy] at (97,77) {$SRAS$};
+    \node[curve label, text=CurveNavy] at (97,77) {$SRAS$};
 
     % AD1 (original)
     \addplot[curve accent, thick, domain=15:75] {-0.9*x+91};
-    \node[curve label, CurveGold] at (73,27) {$AD_1$};
+    \node[curve label, text=CurveGold] at (73,27) {$AD_1$};
 
     % AD2 (shifted right)
     \addplot[curve accent shift, thick, dashed, domain=30:90] {-0.9*x+111};
-    \node[curve label, CurveGold] at (88,27) {$AD_2$};
+    \node[curve label, text=CurveGold] at (88,27) {$AD_2$};
 
     % Equilibrium projections
     \addplot[guide projection] coordinates {(52.5,0)(52.5,43.75)};
@@ -4038,7 +4044,7 @@ Aims to \textbf{reduce AD} and control inflation -- used during a boom. Actions:
 
     % Arrow with cause label
     \draw[-{Stealth}, CurveGold, thick] (56,63) -- (70,63);
-    \node[annot, CurveGold, above] at (63,68) {Lower interest rates};
+    \node[annot, text=CurveGold, above] at (63,68) {Lower interest rates};
   \end{axis}
 \end{tikzpicture}%
 }{%
@@ -4141,23 +4147,23 @@ Grants, tax credits, or subsidies for R\&D, and direct government funding of sci
     xtick=\empty, ytick=\empty]
     % LRAS1 (original)
     \addplot[guide line, very thick, domain=0:95] coordinates {(55,0)(55,95)};
-    \node[curve label, AxisCharcoal!70] at (52,92) {$LRAS_1$};
+    \node[curve label, text=AxisCharcoal!70] at (52,92) {$LRAS_1$};
 
     % LRAS2 (shifted right)
     \addplot[guide line, very thick, dashed, domain=0:95] coordinates {(85,0)(85,95)};
-    \node[curve label, AxisCharcoal!70] at (88,92) {$LRAS_2$};
+    \node[curve label, text=AxisCharcoal!70] at (88,92) {$LRAS_2$};
 
     % SRAS1 (original) -- intercept 7.75 so SRAS1(55)=38.0=AD(55) exactly
     \addplot[curve primary, thick, domain=10:90] {0.55*x+7.75};
-    \node[curve label, CurveNavy] at (89,57) {$SRAS_1$};
+    \node[curve label, text=CurveNavy] at (89,57) {$SRAS_1$};
 
     % SRAS2 (shifted right)
     \addplot[curve primary shift, thick, domain=25:110] {0.55*x-4};
-    \node[curve label, CurveNavy] at (108,55) {$SRAS_2$};
+    \node[curve label, text=CurveNavy] at (108,55) {$SRAS_2$};
 
     % AD (unchanged)
     \addplot[curve accent, thick, domain=15:100] {-0.8*x+82};
-    \node[curve label, CurveGold] at (97,6) {$AD$};
+    \node[curve label, text=CurveGold] at (97,6) {$AD$};
 
     % Equilibrium projections
     % A: SRAS1∩AD at x=55, y=0.55*55+7.75=38.0=−0.8*55+82=38.0 ✓
@@ -4174,7 +4180,7 @@ Grants, tax credits, or subsidies for R\&D, and direct government funding of sci
 
     % Arrow with cause label
     \draw[-{Stealth}, AxisCharcoal!70, thick] (62,72) -- (78,72);
-    \node[annot, AxisCharcoal!70, font=\footnotesize, above] at (70,73) {Supply-side reforms};
+    \node[annot, text=AxisCharcoal!70, font=\footnotesize, above] at (70,73) {Supply-side reforms};
   \end{axis}
 \end{tikzpicture}%
 }{%
@@ -4448,19 +4454,19 @@ It exists within international trade. While free trade is often theorised to be 
   ]
     % Supply curve (domestic): P = Q
     \addplot[curve primary, domain=0:90] {x};
-    \node[curve label, color=CurveNavy] at (axis cs:85,85) {$S_{dom}$};
+    \node[curve label, text=CurveNavy] at (axis cs:85,85) {$S_{dom}$};
 
     % Demand curve: P = -Q + 100
     \addplot[curve secondary, domain=5:95] {-x+100};
-    \node[curve label, color=CurveRose, anchor=west] at (axis cs:68,26) {$D$};
+    \node[curve label, text=CurveRose, anchor=west] at (axis cs:68,26) {$D$};
 
     % World price (horizontal line): P_w = 20
     \addplot[guide projection, thick] coordinates {(0,20)(90,20)};
-    \node[annot, AnnotGray, left] at (-2,20) {$P_w$};
+    \node[annot, text=AnnotGray, left] at (-2,20) {$P_w$};
 
     % Tariff-inclusive price (horizontal line): P_t = 30
     \addplot[guide projection, thick] coordinates {(0,30)(90,30)};
-    \node[annot, AnnotGray, left] at (-2,30) {$P_w + t$};
+    \node[annot, text=AnnotGray, left] at (-2,30) {$P_w + t$};
 
     % Projection lines
     \addplot[guide projection] coordinates {(20,0)(20,20)};
@@ -4469,20 +4475,20 @@ It exists within international trade. While free trade is often theorised to be 
     \addplot[guide projection] coordinates {(80,0)(80,20)};
 
     % Producer surplus gain: trapezoid bounded by S_dom from Q=0 to Q=30, between P=20 and S_dom
-    \fill[FillPositive, opacity=0.4] (axis cs:0,20) -- (axis cs:0,30) -- (axis cs:30,30) -- (axis cs:20,20) -- cycle;
-    \node[annot, AnnotGray, font=\small] at (15,26) {PS gain};
+    \fill[FillPositive, opacity=0.25] (axis cs:0,20) -- (axis cs:0,30) -- (axis cs:30,30) -- (axis cs:20,20) -- cycle;
+    \node[annot, text=AnnotGray, font=\small] at (15,26) {PS gain};
 
     % DWL production: triangle bounded by S_dom from Q=20 to Q=30, between P_w and S_dom
     \fill[FillNegative, opacity=0.25] (axis cs:20,20) -- (axis cs:30,30) -- (axis cs:30,20) -- cycle;
-    \node[annot, AnnotGray, font=\scriptsize] at (26,22) {DWL};
+    \node[annot, text=AnnotGray, font=\scriptsize] at (26,22) {DWL};
 
     % Government revenue rectangle: (30,20) to (70,30)
-    \fill[FillGold, opacity=0.55] (axis cs:30,20) -- (axis cs:70,20) -- (axis cs:70,30) -- (axis cs:30,30) -- cycle;
-    \node[annot, AnnotGray, font=\small] at (50,25) {Gov Rev};
+    \fill[FillGold, opacity=0.32] (axis cs:30,20) -- (axis cs:70,20) -- (axis cs:70,30) -- (axis cs:30,30) -- cycle;
+    \node[annot, text=AnnotGray, font=\small] at (50,25) {Gov Rev};
 
     % DWL consumption: triangle bounded by D from Q=70 to Q=80, between P_t and D
     \fill[FillNegative, opacity=0.25] (axis cs:70,30) -- (axis cs:80,20) -- (axis cs:70,20) -- cycle;
-    \node[annot, AnnotGray, font=\scriptsize] at (74,23) {DWL};
+    \node[annot, text=AnnotGray, font=\scriptsize] at (74,23) {DWL};
   \end{axis}
 \end{tikzpicture}%
 }{%
@@ -4803,11 +4809,11 @@ In a \textbf{floating (or free) exchange rate} system, the value of a currency i
   ]
     % Supply of pounds curve (upward-sloping)
     \addplot[curve primary, domain=10:90] {0.8*x+10};
-    \node[curve label, color=CurveNavy] at (axis cs:88,84) {$S_{GBP}$};
+    \node[curve label, text=CurveNavy] at (axis cs:88,84) {$S_{GBP}$};
 
     % Demand for pounds curve (downward-sloping)
     \addplot[curve secondary, domain=10:90] {-0.8*x+90};
-    \node[curve label, color=CurveRose] at (axis cs:88,23) {$D_{GBP}$};
+    \node[curve label, text=CurveRose] at (axis cs:88,23) {$D_{GBP}$};
 
     % Equilibrium projection lines
     \addplot[guide projection] coordinates {(50,0)(50,50)};
@@ -4897,15 +4903,15 @@ The key transmission mechanism is: \textbf{Exchange Rate $\rightarrow$ Net Expor
   ]
     % Short-run aggregate supply curve
     \addplot[curve primary, domain=15:90] {0.72*x+5};
-    \node[curve label, color=CurveNavy] at (axis cs:88,70) {$SRAS$};
+    \node[curve label, text=CurveNavy] at (axis cs:80,90) {$SRAS$};
 
     % Initial aggregate demand
     \addplot[curve accent, domain=15:80] {-0.9*x+87};
-    \node[curve label, color=CurveGold] at (axis cs:76,22) {$AD_1$};
+    \node[curve label, text=CurveGold] at (axis cs:76,22) {$AD_1$};
 
     % Shifted aggregate demand (depreciation shift)
     \addplot[curve accent shift, domain=30:95] {-0.9*x+107};
-    \node[curve label, color=CurveGold] at (axis cs:88,28) {$AD_2$};
+    \node[curve label, text=CurveGold] at (axis cs:88,28) {$AD_2$};
 
     % Initial equilibrium projection lines
     \addplot[guide projection] coordinates {(50.62,0)(50.62,41.44)};
@@ -4924,7 +4930,7 @@ The key transmission mechanism is: \textbf{Exchange Rate $\rightarrow$ Net Expor
 
     % Shift arrow with cause label
     \draw[-{Stealth}, CurveGold, thick] (52,66) -- (66,66);
-    \node[annot, CurveGold, above] at (59,71) {Exports cheaper, imports dearer};
+    \node[annot, text=CurveGold, above] at (59,71) {Exports cheaper, imports dearer};
   \end{axis}
 \end{tikzpicture}%
 }{%
@@ -5239,23 +5245,23 @@ Its \textbf{slope} $= -(P_x / P_y)$: the relative price of the two goods, showin
   ]
     % IC1 (lower utility)
     \addplot[curve muted, domain=0.5:5.5, samples=100] {2.2/x};
-    \node[econ nodetext, font=\small, color=AnnotGray] at (axis cs:5.2,0.5) {$IC_1$};
+    \node[econ nodetext, font=\small, text=AnnotGray] at (axis cs:5.2,0.5) {$IC_1$};
 
     % IC2 (optimal - tangent to budget line y=5-x at (2.5,2.5))
     \addplot[curve primary, domain=1.2:5.5, samples=100] {6.25/x};
-    \node[econ nodetext, font=\small, color=CurveNavy] at (axis cs:5.2,1.3) {$IC_2$};
+    \node[econ nodetext, font=\small, text=CurveNavy] at (axis cs:5.2,1.3) {$IC_2$};
 
     % IC3 (higher utility - unattainable)
     \addplot[curve primary shift, domain=1.7:5.5, samples=100] {9.0/x};
-    \node[econ nodetext, font=\small, color=CurveNavy, opacity=0.6] at (axis cs:5.2,1.8) {$IC_3$};
+    \node[econ nodetext, font=\small, text=CurveNavy, opacity=0.6] at (axis cs:5.2,1.8) {$IC_3$};
 
     % Budget line: from (0, 5.0) to (5.0, 0)
     \addplot[curve accent, domain=0:5.2, samples=2] {5 - x};
-    \node[econ nodetext, font=\small, color=CurveGold] at (axis cs:4.3,1.0) {Budget line};
+    \node[econ nodetext, font=\small, text=CurveGold] at (axis cs:4.3,1.0) {Budget line};
 
     % Intercepts
-    \node[econ nodetext, font=\small, color=AnnotGray] at (axis cs:-0.4,5.0) {$M/P_y$};
-    \node[econ nodetext, font=\small, color=AnnotGray] at (axis cs:5.0,-0.35) {$M/P_x$};
+    \node[econ nodetext, font=\small, text=AnnotGray] at (axis cs:-0.4,5.0) {$M/P_y$};
+    \node[econ nodetext, font=\small, text=AnnotGray] at (axis cs:5.0,-0.35) {$M/P_x$};
 
     % Tangency point (optimal) = IC2 and budget line tangent at (2.5,2.5)
     \addplot[only marks, mark=*, mark size=2.5pt, color=AxisCharcoal] coordinates {(2.5,2.5)};
@@ -5265,14 +5271,14 @@ Its \textbf{slope} $= -(P_x / P_y)$: the relative price of the two goods, showin
     \addplot[guide projection] coordinates {(2.5,2.5)(0,2.5)};
 
     % Axis labels for optimal point
-    \node[econ nodetext, font=\small, color=AnnotGray] at (axis cs:2.5,-0.35) {$X^*$};
-    \node[econ nodetext, font=\small, color=AnnotGray] at (axis cs:-0.4,2.5) {$Y^*$};
+    \node[econ nodetext, font=\small, text=AnnotGray] at (axis cs:2.5,-0.35) {$X^*$};
+    \node[econ nodetext, font=\small, text=AnnotGray] at (axis cs:-0.4,2.5) {$Y^*$};
 
     % Optimum label
-    \node[econ nodetext, font=\small, color=CurveRose] at (axis cs:2.7,2.9) {$E$ (Optimum)};
+    \node[econ nodetext, font=\small, text=CurveRose] at (axis cs:2.7,2.9) {$E$ (Optimum)};
 
     % Condition note
-    \node[econ nodetext, font=\footnotesize, align=center, color=AnnotGray] at (axis cs:3.6,5.3) {At $E$: $MRS = P_x/P_y$};
+    \node[econ nodetext, font=\footnotesize, align=center, text=AnnotGray] at (axis cs:3.6,5.3) {At $E$: $MRS = P_x/P_y$};
   \end{axis}
 \end{tikzpicture}%
 }{%
@@ -5483,22 +5489,22 @@ The loss of economic efficiency when the equilibrium quantity is not the sociall
   ]
     % Demand = MSB (navy, downward sloping)
     \addplot[curve primary, domain=5:90] {-x + 100};
-    \node[econ nodetext, font=\scriptsize\itshape, color=CurveNavy, anchor=west]
+    \node[econ nodetext, font=\scriptsize\itshape, text=CurveNavy, anchor=west]
         at (axis cs:8,88) {$D\!=\!MSB$};
     % Private supply = MPC (gold)
     \addplot[curve accent, domain=5:88] {x};
-    \node[econ nodetext, font=\scriptsize\itshape, color=CurveGold, anchor=south east]
+    \node[econ nodetext, font=\scriptsize\itshape, text=CurveGold, anchor=south east]
         at (axis cs:87,82) {$S\!=\!MPC$};
     % Social supply = MSC (red, lies above MPC due to external cost)
     \addplot[curve danger, domain=5:75] {x + 20};
-    \node[econ nodetext, font=\scriptsize\itshape, color=CurveDanger, anchor=south east]
+    \node[econ nodetext, font=\scriptsize\itshape, text=CurveDanger, anchor=south east]
         at (axis cs:62,96) {$MSC$};
     % Projection lines + DWL triangle
     \addplot[guide projection] coordinates {(40,0)(40,60)(0,60)};
     \addplot[guide projection] coordinates {(50,0)(50,50)(0,50)};
-    \fill[FillNegative, opacity=0.55]
+    \fill[FillNegative, opacity=0.32]
         (axis cs:40,60) -- (axis cs:50,70) -- (axis cs:50,50) -- cycle;
-    \node[econ nodetext, font=\scriptsize\bfseries, color=CurveDanger] at (axis cs:47,60) {DWL};
+    \node[econ nodetext, font=\scriptsize\bfseries, text=CurveDanger] at (axis cs:47,60) {DWL};
   \end{axis}
 \end{tikzpicture}%
 }{%
@@ -5523,20 +5529,20 @@ Remedy: a tax on production shifts $MPC$ up toward $MSC$.%
     ytick={40,50}, yticklabels={$P^*$,$P_m$}
   ]
     \addplot[curve primary, domain=5:90] {-x + 100};
-    \node[econ nodetext, font=\scriptsize\itshape, color=CurveNavy, anchor=west]
+    \node[econ nodetext, font=\scriptsize\itshape, text=CurveNavy, anchor=west]
         at (axis cs:8,88) {$D\!=\!MSB$};
     \addplot[curve accent, domain=5:88] {x};
-    \node[econ nodetext, font=\scriptsize\itshape, color=CurveGold, anchor=south east]
+    \node[econ nodetext, font=\scriptsize\itshape, text=CurveGold, anchor=south east]
         at (axis cs:87,92) {$S\!=\!MPC$};
     % MSC lies BELOW MPC by 20 (external benefit makes social cost lower)
     \addplot[curve secondary, domain=22:90] {x - 20};
-    \node[econ nodetext, font=\scriptsize\itshape, color=CurveRose, anchor=south east]
+    \node[econ nodetext, font=\scriptsize\itshape, text=CurveRose, anchor=south east]
         at (axis cs:87,72) {$MSC$};
     \addplot[guide projection] coordinates {(50,0)(50,50)(0,50)};
     \addplot[guide projection] coordinates {(60,0)(60,40)(0,40)};
-    \fill[FillPositive, opacity=0.55]
+    \fill[FillPositive, opacity=0.32]
         (axis cs:50,50) -- (axis cs:60,40) -- (axis cs:50,30) -- cycle;
-    \node[econ nodetext, font=\scriptsize\bfseries, color=CurveRose] at (axis cs:54,42) {DWL};
+    \node[econ nodetext, font=\scriptsize\bfseries, text=CurveRose] at (axis cs:54,42) {DWL};
   \end{axis}
 \end{tikzpicture}%
 }{%
@@ -5560,20 +5566,20 @@ Remedy: a production subsidy shifts $MPC$ down toward $MSC$.%
     ytick={40,50}, yticklabels={$P^*$,$P_m$}
   ]
     \addplot[curve primary, domain=5:90] {-x + 100};
-    \node[econ nodetext, font=\scriptsize\itshape, color=CurveNavy, anchor=west]
+    \node[econ nodetext, font=\scriptsize\itshape, text=CurveNavy, anchor=west]
         at (axis cs:8,88) {$D\!=\!MPB$};
     % MSB lies BELOW MPB (external cost lowers true benefit)
     \addplot[curve danger, domain=5:75] {-x + 80};
-    \node[econ nodetext, font=\scriptsize\itshape, color=CurveDanger, anchor=south west]
+    \node[econ nodetext, font=\scriptsize\itshape, text=CurveDanger, anchor=south west]
         at (axis cs:64,18) {$MSB$};
     \addplot[curve accent, domain=5:88] {x};
-    \node[econ nodetext, font=\scriptsize\itshape, color=CurveGold, anchor=south east]
+    \node[econ nodetext, font=\scriptsize\itshape, text=CurveGold, anchor=south east]
         at (axis cs:87,82) {$S\!=\!MSC$};
     \addplot[guide projection] coordinates {(40,0)(40,40)(0,40)};
     \addplot[guide projection] coordinates {(50,0)(50,50)(0,50)};
-    \fill[FillNegative, opacity=0.55]
+    \fill[FillNegative, opacity=0.32]
         (axis cs:40,40) -- (axis cs:50,50) -- (axis cs:50,30) -- cycle;
-    \node[econ nodetext, font=\scriptsize\bfseries, color=CurveDanger] at (axis cs:47,40) {DWL};
+    \node[econ nodetext, font=\scriptsize\bfseries, text=CurveDanger] at (axis cs:47,40) {DWL};
   \end{axis}
 \end{tikzpicture}%
 }{%
@@ -5597,20 +5603,20 @@ Remedy: a consumption tax shifts $MPB$ down toward $MSB$.%
     ytick={50,60}, yticklabels={$P_m$,$P^*$}
   ]
     \addplot[curve primary, domain=5:90] {-x + 100};
-    \node[econ nodetext, font=\scriptsize\itshape, color=CurveNavy, anchor=west]
+    \node[econ nodetext, font=\scriptsize\itshape, text=CurveNavy, anchor=west]
         at (axis cs:8,88) {$D\!=\!MPB$};
     % MSB lies ABOVE MPB (external benefit raises true benefit)
     \addplot[curve secondary, domain=5:90] {-x + 120};
-    \node[econ nodetext, font=\scriptsize\itshape, color=CurveRose, anchor=south west]
+    \node[econ nodetext, font=\scriptsize\itshape, text=CurveRose, anchor=south west]
         at (axis cs:62,60) {$MSB$};
     \addplot[curve accent, domain=5:88] {x};
-    \node[econ nodetext, font=\scriptsize\itshape, color=CurveGold, anchor=south east]
+    \node[econ nodetext, font=\scriptsize\itshape, text=CurveGold, anchor=south east]
         at (axis cs:87,82) {$S\!=\!MSC$};
     \addplot[guide projection] coordinates {(50,0)(50,50)(0,50)};
     \addplot[guide projection] coordinates {(60,0)(60,60)(0,60)};
-    \fill[FillPositive, opacity=0.55]
+    \fill[FillPositive, opacity=0.32]
         (axis cs:50,70) -- (axis cs:60,60) -- (axis cs:50,50) -- cycle;
-    \node[econ nodetext, font=\scriptsize\bfseries, color=CurveRose] at (axis cs:54,60) {DWL};
+    \node[econ nodetext, font=\scriptsize\bfseries, text=CurveRose] at (axis cs:54,60) {DWL};
   \end{axis}
 \end{tikzpicture}%
 }{%
@@ -5728,19 +5734,19 @@ Marginal Cost (MC) & Cost of producing one more unit & MC = $\Delta$TC/$\Delta$Q
 
     % AFC -- hyperbola (always falling)
     \addplot[curve muted, domain=8:95, samples=80] {792/x};
-    \node[econ nodetext, font=\small, color=AnnotGray] at (axis cs:88,12) {$AFC$};
+    \node[econ nodetext, font=\small, text=AnnotGray] at (axis cs:88,12) {$AFC$};
 
     % AVC -- U-shape
     \addplot[curve accent, domain=8:90, samples=80] {0.005*x^2 - 0.38*x + 27.22};
-    \node[econ nodetext, font=\small, color=CurveGold] at (axis cs:86,40) {$AVC$};
+    \node[econ nodetext, font=\small, text=CurveGold] at (axis cs:86,40) {$AVC$};
 
     % ATC -- U-shape (= AVC + AFC, always above AVC)
     \addplot[curve primary, domain=15:90, samples=80] {0.005*x^2 - 0.38*x + 27.22 + 792/x};
-    \node[econ nodetext, font=\small, color=CurveNavy] at (axis cs:86,52) {$ATC$};
+    \node[econ nodetext, font=\small, text=CurveNavy] at (axis cs:86,52) {$ATC$};
 
     % MC -- U-shape, cuts AVC and ATC at their minima
     \addplot[curve danger, domain=8:85, samples=80] {0.015*x^2 - 0.76*x + 27.22};
-    \node[econ nodetext, font=\small, color=CurveDanger] at (axis cs:83,82) {$MC$};
+    \node[econ nodetext, font=\small, text=CurveDanger] at (axis cs:83,82) {$MC$};
 
     % Min AVC point: Q=38, AVC=MC=20
     \addplot[guide projection] coordinates {(38,20)(38,0)};
@@ -5751,7 +5757,7 @@ Marginal Cost (MC) & Cost of producing one more unit & MC = $\Delta$TC/$\Delta$Q
     \addplot[only marks, mark=*, mark size=2.5pt, color=CurveNavy] coordinates {(60,35.6)};
 
     % Annotations
-    \node[econ nodetext, font=\scriptsize, align=center, color=CurveNavy] at (axis cs:20,90) {$MC$ cuts $AVC$ \& $ATC$\\at minima};
+    \node[econ nodetext, font=\scriptsize, align=center, text=CurveNavy] at (axis cs:20,90) {$MC$ cuts $AVC$ \& $ATC$\\at minima};
     \draw[->, thin, color=CurveNavy] (axis cs:30,85) -- (axis cs:36,23);
     \draw[->, thin, color=CurveNavy] (axis cs:40,85) -- (axis cs:58,38);
   \end{axis}
@@ -5804,25 +5810,25 @@ U-shaped (but flatter than the SRAC). The downward portion reflects economies of
     \addplot[curve muted, domain=20:70, samples=60] {0.07*(x-40)^2 + 18};
     \addplot[curve muted, domain=45:105, samples=60] {0.08*(x-70)^2 + 25};
 
-    \node[econ nodetext, font=\scriptsize, color=AnnotGray] at (axis cs:15,38) {$SRAC_1$};
-    \node[econ nodetext, font=\scriptsize, color=AnnotGray] at (axis cs:40,20) {$SRAC_2$};
-    \node[econ nodetext, font=\scriptsize, color=AnnotGray] at (axis cs:88,38) {$SRAC_3$};
+    \node[econ nodetext, font=\scriptsize, text=AnnotGray] at (axis cs:15,38) {$SRAC_1$};
+    \node[econ nodetext, font=\scriptsize, text=AnnotGray] at (axis cs:40,20) {$SRAC_2$};
+    \node[econ nodetext, font=\scriptsize, text=AnnotGray] at (axis cs:88,38) {$SRAC_3$};
 
     % LRAC envelope (overall U-shape) - primary
     \addplot[curve primary, domain=6:104, samples=120] {0.004*(x-55)^2 + 18};
-    \node[econ nodetext, font=\small\bfseries, color=CurveNavy] at (axis cs:95,65) {$LRAC$};
+    \node[econ nodetext, font=\small\bfseries, text=CurveNavy] at (axis cs:95,65) {$LRAC$};
 
     % MES dashed line
     \addplot[guide projection] coordinates {(55,0)(55,18)};
     \addplot[only marks, mark=*, mark size=3pt, color=CurveGold] coordinates {(55,18)};
-    \node[econ nodetext, font=\scriptsize, color=CurveGold] at (axis cs:58,14) {Min. LRAC};
+    \node[econ nodetext, font=\scriptsize, text=CurveGold] at (axis cs:58,14) {Min. LRAC};
 
     % Arrows and labels for economies / diseconomies
     \draw[->, thick, color=CurveSage] (axis cs:25,28) -- (axis cs:15,55);
-    \node[econ nodetext, font=\scriptsize, color=CurveSage, align=center] at (axis cs:15,62) {Economies\\of scale};
+    \node[econ nodetext, font=\scriptsize, text=CurveSage, align=center] at (axis cs:15,62) {Economies\\of scale};
 
     \draw[->, thick, color=CurveDanger] (axis cs:80,28) -- (axis cs:90,55);
-    \node[econ nodetext, font=\scriptsize, color=CurveDanger, align=center] at (axis cs:95,62) {Diseconomies\\of scale};
+    \node[econ nodetext, font=\scriptsize, text=CurveDanger, align=center] at (axis cs:95,62) {Diseconomies\\of scale};
   \end{axis}
 \end{tikzpicture}%
 }{%
@@ -5994,20 +6000,20 @@ A market is contestable if there are no sunk costs and entry/exit is costless an
     ytick={42,55}, yticklabels={$ATC_1$,$P$}
   ]
     \addplot[curve danger, domain=15:88, samples=60] {0.05*(x-35)^2 + 10};
-    \node[econ nodetext, font=\scriptsize, color=CurveDanger, anchor=south east] at (axis cs:73,92) {$MC$};
+    \node[econ nodetext, font=\scriptsize, text=CurveDanger, anchor=south east] at (axis cs:73,92) {$MC$};
     \addplot[curve accent, domain=15:88, samples=60] {0.03*(x-45)^2 + 30};
-    \node[econ nodetext, font=\scriptsize, color=CurveGold, anchor=south west] at (axis cs:80,67) {$ATC$};
+    \node[econ nodetext, font=\scriptsize, text=CurveGold, anchor=south west] at (axis cs:80,67) {$ATC$};
     % AR=MR=P (horizontal): use curve primary so it shares the navy ink
     % with the "demand" convention used elsewhere in the book.
     \addplot[curve primary, domain=5:92] {55};
-    \node[econ nodetext, font=\scriptsize\itshape, color=CurveNavy, anchor=south west]
+    \node[econ nodetext, font=\scriptsize\itshape, text=CurveNavy, anchor=south west]
         at (axis cs:5,55.5) {$AR\!=\!MR\!=\!P$};
     \addplot[guide projection] coordinates {(65,0)(65,55)};
     \addplot[guide projection] coordinates {(0,42)(65,42)};
     \addplot[only marks, mark=*, mark size=2pt, color=AxisCharcoal]
         coordinates {(65,55)(65,42)};
-    \fill[FillPositive, opacity=0.55] (axis cs:0,42) rectangle (axis cs:65,55);
-    \node[econ nodetext, font=\scriptsize\bfseries, color=CurveNavy] at (axis cs:32,48.5) {Supernormal $\Pi$};
+    \fill[FillPositive, opacity=0.32] (axis cs:0,42) rectangle (axis cs:65,55);
+    \node[econ nodetext, font=\scriptsize\bfseries, text=CurveNavy] at (axis cs:32,48.5) {Supernormal $\Pi$};
   \end{axis}
 \end{tikzpicture}%
 }{%
@@ -6028,11 +6034,11 @@ Free entry then attracts new firms; market supply shifts right, the price line f
   ]
     % MC and ATC tangent at the same point (50, 40) so all four curves meet.
     \addplot[curve danger, domain=8:92, samples=80] {0.04*(x-50)^2 + 40};
-    \node[econ nodetext, font=\scriptsize, color=CurveDanger, anchor=south east] at (axis cs:82,86) {$MC$};
+    \node[econ nodetext, font=\scriptsize, text=CurveDanger, anchor=south east] at (axis cs:82,86) {$MC$};
     \addplot[curve accent, domain=8:92, samples=80] {0.02*(x-50)^2 + 40};
-    \node[econ nodetext, font=\scriptsize, color=CurveGold, anchor=south west] at (axis cs:80,66) {$ATC$};
+    \node[econ nodetext, font=\scriptsize, text=CurveGold, anchor=south west] at (axis cs:80,66) {$ATC$};
     \addplot[curve primary, domain=5:92] {40};
-    \node[econ nodetext, font=\scriptsize\itshape, color=CurveNavy, anchor=north west]
+    \node[econ nodetext, font=\scriptsize\itshape, text=CurveNavy, anchor=north west]
         at (axis cs:5,39.5) {$AR\!=\!MR\!=\!P$};
     \addplot[guide projection] coordinates {(50,0)(50,40)};
     \addplot[only marks, mark=*, mark size=3pt, color=CurveNavy] coordinates {(50,40)};
@@ -6057,19 +6063,19 @@ The outcome is both \textbf{allocatively efficient} ($P=MC$) and \textbf{product
     ytick={30,41.5}, yticklabels={$P$,$ATC_1$}
   ]
     \addplot[curve danger, domain=15:92, samples=60] {0.02*(x-55)^2 + 20};
-    \node[econ nodetext, font=\scriptsize, color=CurveDanger, anchor=south east] at (axis cs:88,62) {$MC$};
+    \node[econ nodetext, font=\scriptsize, text=CurveDanger, anchor=south east] at (axis cs:88,62) {$MC$};
     \addplot[curve accent, domain=15:92, samples=60] {0.012*(x-60)^2 + 38};
-    \node[econ nodetext, font=\scriptsize, color=CurveGold, anchor=south west] at (axis cs:86,48) {$ATC$};
+    \node[econ nodetext, font=\scriptsize, text=CurveGold, anchor=south west] at (axis cs:86,48) {$ATC$};
     \addplot[curve primary, domain=5:92] {30};
     % Price line sits below the loss rectangle — label below the line keeps
     % it out of the shaded region and prevents collision with "Loss".
-    \node[econ nodetext, font=\scriptsize\itshape, color=CurveNavy, anchor=north west]
+    \node[econ nodetext, font=\scriptsize\itshape, text=CurveNavy, anchor=north west]
         at (axis cs:5,29.5) {$AR\!=\!MR\!=\!P$};
     \addplot[guide projection] coordinates {(77,0)(77,41.5)};
     \addplot[guide projection] coordinates {(0,41.5)(77,41.5)};
     \addplot[only marks, mark=*, mark size=2pt, color=AxisCharcoal] coordinates {(77,30)(77,41.5)};
-    \fill[FillNegative, opacity=0.55] (axis cs:0,30) rectangle (axis cs:77,41.5);
-    \node[econ nodetext, font=\scriptsize\bfseries, color=CurveDanger] at (axis cs:38,35.5) {Loss};
+    \fill[FillNegative, opacity=0.32] (axis cs:0,30) rectangle (axis cs:77,41.5);
+    \node[econ nodetext, font=\scriptsize\bfseries, text=CurveDanger] at (axis cs:38,35.5) {Loss};
   \end{axis}
 \end{tikzpicture}%
 }{%
@@ -6093,21 +6099,21 @@ The firm continues to operate in the short run provided $P\geq AVC$ (covers its 
   ]
     % --- AR (Demand) -------------------------------------------------
     \addplot[curve primary, domain=5:98] {-0.8*x + 80};
-    \node[econ nodetext, font=\scriptsize\itshape, color=CurveNavy, anchor=west]
+    \node[econ nodetext, font=\scriptsize\itshape, text=CurveNavy, anchor=west]
         at (axis cs:92,12) {$AR\!=\!D$};
     % --- MR (dashed, half-slope of AR) ------------------------------
     \addplot[curve secondary, densely dashed, domain=5:50] {-1.6*x + 80};
-    \node[econ nodetext, font=\scriptsize\itshape, color=CurveRose, anchor=west]
+    \node[econ nodetext, font=\scriptsize\itshape, text=CurveRose, anchor=west]
         at (axis cs:43,6) {$MR$};
     % --- MC (U-shape) -----------------------------------------------
     %  0.02*x^2 - 1.2*x + 38   (min at x=30, value 20)
     \addplot[curve danger, domain=5:88, samples=80] {0.02*x^2 - 1.2*x + 38};
-    \node[econ nodetext, font=\scriptsize, color=CurveDanger, anchor=south east]
+    \node[econ nodetext, font=\scriptsize, text=CurveDanger, anchor=south east]
         at (axis cs:82,82) {$MC$};
     % --- AC (U-shape) -----------------------------------------------
     %  0.01*x^2 - 0.7*x + 32   (min at x=35)
     \addplot[curve accent, domain=5:88, samples=80] {0.01*x^2 - 0.7*x + 32};
-    \node[econ nodetext, font=\scriptsize, color=CurveGold, anchor=south east]
+    \node[econ nodetext, font=\scriptsize, text=CurveGold, anchor=south east]
         at (axis cs:86,52) {$AC$};
     % --- Equilibrium markers ---------------------------------------
     %  Monopoly:  Q_m=37, P_m=50.4, AC_m≈21 (from MC at Q_m)
@@ -6118,16 +6124,16 @@ The firm continues to operate in the short run provided $P\geq AVC$ (covers its 
     \addplot[only marks, mark=*, mark size=2.5pt, color=AxisCharcoal]
         coordinates {(37,50.4)(57,34.4)(37,20.98)};
     % --- Supernormal-profit rectangle ------------------------------
-    \fill[FillPrimary, opacity=0.55]
+    \fill[FillPrimary, opacity=0.32]
         (axis cs:0,20.98) rectangle (axis cs:37,50.4);
-    \node[econ nodetext, font=\scriptsize\bfseries, color=CurveNavy, align=center]
+    \node[econ nodetext, font=\scriptsize\bfseries, text=CurveNavy, align=center]
         at (axis cs:18,36) {Supernormal\\profit};
     % --- Dead-weight-loss triangle --------------------------------
-    \fill[FillNegative, opacity=0.55]
+    \fill[FillNegative, opacity=0.32]
         (axis cs:37,50.4) -- (axis cs:57,34.4) -- (axis cs:37,20.98) -- cycle;
     % DWL callout sits ABOVE the triangle (clear space, below AC label),
     % with a short curved leader pointing into the triangle centroid.
-    \node[econ nodetext, font=\scriptsize\bfseries, color=CurveDanger, align=center,
+    \node[econ nodetext, font=\scriptsize\bfseries, text=CurveDanger, align=center,
           anchor=south] (dwltxt) at (axis cs:55,68) {Deadweight\\loss};
     \draw[-{Latex[length=3pt]}, color=CurveDanger!70, line width=0.4pt]
         (dwltxt.south) to[out=-70, in=70] (axis cs:46,37);
@@ -6155,20 +6161,20 @@ The blue rectangle is \textbf{supernormal profit}; the red triangle is the \text
     % --- Cost curves ------------------------------------------------
     % LRAC: 1000/(x+2) + 10  (falls throughout: natural monopoly)
     \addplot[curve accent, domain=5:90, samples=80] {1000/(x+2) + 10};
-    \node[econ nodetext, font=\scriptsize, color=CurveGold, anchor=south west]
+    \node[econ nodetext, font=\scriptsize, text=CurveGold, anchor=south west]
         at (axis cs:62,30) {$LRAC$};
     % MC: flat at 15 (constant marginal cost, classic NM assumption)
     \addplot[curve danger, domain=5:92] {15};
-    \node[econ nodetext, font=\scriptsize, color=CurveDanger, anchor=west]
+    \node[econ nodetext, font=\scriptsize, text=CurveDanger, anchor=west]
         at (axis cs:88,18) {$MC$};
     % --- Demand ------------------------------------------------------
     \addplot[curve primary, domain=5:98] {-0.8*x + 80};
-    \node[econ nodetext, font=\scriptsize\itshape, color=CurveNavy, anchor=west]
+    \node[econ nodetext, font=\scriptsize\itshape, text=CurveNavy, anchor=west]
         at (axis cs:90,8) {$AR$};
     % MR: half-slope of AR.  Label placed in the clear strip between MR
     % and the x-axis, to the right of the supernormal-profit rectangle.
     \addplot[curve secondary, domain=5:50] {-1.6*x + 80};
-    \node[econ nodetext, font=\scriptsize\itshape, color=CurveRose, anchor=west]
+    \node[econ nodetext, font=\scriptsize\itshape, text=CurveRose, anchor=west]
         at (axis cs:44,5) {$MR$};
     % --- Equilibria --------------------------------------------------
     %  Profit-max:  MR=MC -> Q_pm=40, P_pm=48, LRAC(40)=33.81
@@ -6181,14 +6187,14 @@ The blue rectangle is \textbf{supernormal profit}; the red triangle is the \text
     \addplot[only marks, mark=*, mark size=2.5pt, color=AxisCharcoal]
         coordinates {(40,48)(70,24)(81,15)};
     % --- Supernormal-profit rectangle (at profit-max) ---------------
-    \fill[FillPrimary, opacity=0.55]
+    \fill[FillPrimary, opacity=0.32]
         (axis cs:0,33.81) rectangle (axis cs:40,48);
-    \node[econ nodetext, font=\scriptsize\bfseries, color=CurveNavy, align=center]
+    \node[econ nodetext, font=\scriptsize\bfseries, text=CurveNavy, align=center]
         at (axis cs:20,41) {Supernormal\\profit};
     % --- Loss rectangle (at MC-pricing) -----------------------------
-    \fill[FillNegative, opacity=0.55]
+    \fill[FillNegative, opacity=0.32]
         (axis cs:0,15) rectangle (axis cs:81,22);
-    \node[econ nodetext, font=\scriptsize\bfseries, color=CurveDanger, align=center]
+    \node[econ nodetext, font=\scriptsize\bfseries, text=CurveDanger, align=center]
         at (axis cs:50,18.5) {Loss (needs subsidy)};
   \end{axis}
 \end{tikzpicture}%
@@ -6216,24 +6222,24 @@ $\bullet$\enspace \textit{Marginal-cost pricing}: $P=MC$ is allocatively efficie
   ]
     % AC — gold U-shape
     \addplot[curve accent, domain=10:90, samples=60] {0.02*(x-55)^2 + 36};
-    \node[econ nodetext, font=\scriptsize, color=CurveGold, anchor=west] at (axis cs:90,52) {$AC$};
+    \node[econ nodetext, font=\scriptsize, text=CurveGold, anchor=west] at (axis cs:90,52) {$AC$};
     % MC — red, crosses AC at AC's minimum (x=55)
     \addplot[curve danger, domain=18:78, samples=60] {0.06*(x-40)^2 + 20};
-    \node[econ nodetext, font=\scriptsize, color=CurveDanger, anchor=south west] at (axis cs:74,76) {$MC$};
+    \node[econ nodetext, font=\scriptsize, text=CurveDanger, anchor=south west] at (axis cs:74,76) {$MC$};
     % AR=D — navy, downward sloping
     \addplot[curve primary, domain=5:90] {-0.6*x + 87};
-    \node[econ nodetext, font=\scriptsize\itshape, color=CurveNavy, anchor=west] at (axis cs:88,34) {$AR\!=\!D$};
+    \node[econ nodetext, font=\scriptsize\itshape, text=CurveNavy, anchor=west] at (axis cs:88,34) {$AR\!=\!D$};
     % MR — rose, twice the slope.
     \addplot[curve secondary, domain=5:62] {-1.2*x + 87};
-    \node[econ nodetext, font=\scriptsize\itshape, color=CurveRose, anchor=north west] at (axis cs:38,38) {$MR$};
+    \node[econ nodetext, font=\scriptsize\itshape, text=CurveRose, anchor=north west] at (axis cs:38,38) {$MR$};
     % Projection lines + equilibrium markers
     \addplot[guide projection] coordinates {(45,0)(45,60)(0,60)};
     \addplot[guide projection] coordinates {(0,42)(45,42)};
     \addplot[only marks, mark=*, mark size=2pt, color=AxisCharcoal] coordinates {(45,60)(45,42)};
-    \node[econ nodetext, font=\scriptsize, color=AxisCharcoal, anchor=east] at (axis cs:-2,42) {$AC_1$};
+    \node[econ nodetext, font=\scriptsize, text=AxisCharcoal, anchor=east] at (axis cs:-2,42) {$AC_1$};
     % Profit rectangle
-    \fill[FillPositive, opacity=0.6] (axis cs:0,42) rectangle (axis cs:45,60);
-    \node[econ nodetext, font=\scriptsize\bfseries, color=CurveNavy] at (axis cs:22,51) {Supernormal $\Pi$};
+    \fill[FillPositive, opacity=0.32] (axis cs:0,42) rectangle (axis cs:45,60);
+    \node[econ nodetext, font=\scriptsize\bfseries, text=CurveNavy] at (axis cs:22,51) {Supernormal $\Pi$};
   \end{axis}
 \end{tikzpicture}
 }{%
@@ -6251,18 +6257,18 @@ $\bullet$\enspace \textit{Marginal-cost pricing}: $P=MC$ is allocatively efficie
   ]
     % Same cost curves
     \addplot[curve accent, domain=10:90, samples=60] {0.02*(x-55)^2 + 36};
-    \node[econ nodetext, font=\scriptsize, color=CurveGold, anchor=west] at (axis cs:90,52) {$AC$};
+    \node[econ nodetext, font=\scriptsize, text=CurveGold, anchor=west] at (axis cs:90,52) {$AC$};
     \addplot[curve danger, domain=18:78, samples=60] {0.06*(x-40)^2 + 20};
-    \node[econ nodetext, font=\scriptsize, color=CurveDanger, anchor=south west] at (axis cs:74,76) {$MC$};
+    \node[econ nodetext, font=\scriptsize, text=CurveDanger, anchor=south west] at (axis cs:74,76) {$MC$};
     % AR shifted left, tangent to AC at (40, 40.5).
     % AC'(40) = 0.04*(40-55) = -0.6, so AR has slope -0.6.
     % AR(40) = AC(40) = 0.02*225 + 36 = 40.5  =>  AR(x) = -0.6x + 64.5
     \addplot[curve primary, domain=5:90] {-0.6*x + 64.5};
-    \node[econ nodetext, font=\scriptsize\itshape, color=CurveNavy, anchor=west] at (axis cs:88,12) {$AR\!=\!D$};
+    \node[econ nodetext, font=\scriptsize\itshape, text=CurveNavy, anchor=west] at (axis cs:88,12) {$AR\!=\!D$};
     % MR — label placed top-left of the dashed curve so it can't collide
     % with the "excess capacity" double arrow at the bottom.
     \addplot[curve secondary, domain=5:46] {-1.2*x + 64.5};
-    \node[econ nodetext, font=\scriptsize\itshape, color=CurveRose, anchor=south west] at (axis cs:8,55) {$MR$};
+    \node[econ nodetext, font=\scriptsize\itshape, text=CurveRose, anchor=south west] at (axis cs:8,55) {$MR$};
     % Equilibrium markers
     \addplot[guide projection] coordinates {(40,0)(40,40.5)(0,40.5)};
     \addplot[only marks, mark=*, mark size=2.5pt, color=CurveNavy] coordinates {(40,40.5)};
@@ -6274,11 +6280,11 @@ $\bullet$\enspace \textit{Marginal-cost pricing}: $P=MC$ is allocatively efficie
     \draw[{Latex[length=3pt]}-{Latex[length=3pt]}, color=AnnotGray,
           line width=0.4pt]
       (axis cs:40,5) -- (axis cs:55,5);
-    \node[econ nodetext, font=\scriptsize, color=AnnotGray, anchor=south]
+    \node[econ nodetext, font=\scriptsize, text=AnnotGray, anchor=south]
       at (axis cs:47.5,6) {excess capacity};
     % Tangency callout — pushed up to clear the AC curve, with a short
     % leader pointing into the equilibrium dot.
-    \node[econ nodetext, font=\scriptsize\itshape, color=CurveNavy, align=center,
+    \node[econ nodetext, font=\scriptsize\itshape, text=CurveNavy, align=center,
           anchor=south east] (tantxt) at (axis cs:35,72)
       {$AR$ tangent\\to $AC$};
     \draw[-{Latex[length=3pt]}, color=CurveNavy!60, line width=0.4pt]
@@ -6309,13 +6315,13 @@ $\bullet$\enspace \textit{Marginal-cost pricing}: $P=MC$ is allocatively efficie
     \addplot[curve primary, domain=10:50] {-0.6*x + 90};
     % Lower (inelastic) segment: slope -1.2, through (50,60) -> P = -1.2Q + 120
     \addplot[curve primary, domain=50:88] {-1.2*x + 120};
-    \node[econ nodetext, font=\scriptsize\itshape, color=CurveNavy, anchor=west]
-        at (axis cs:86,15) {$AR\!=\!D$};
+    \node[econ nodetext, font=\scriptsize\itshape, text=CurveNavy, anchor=east]
+        at (axis cs:99,17) {$AR\!=\!D$};
 
     % Kink marker
     \addplot[only marks, mark=*, mark size=2.5pt, color=CurveNavy]
         coordinates {(50,60)};
-    \node[econ nodetext, font=\scriptsize, color=CurveNavy, anchor=south west]
+    \node[econ nodetext, font=\scriptsize, text=CurveNavy, anchor=south west]
         at (axis cs:50.5,61.5) {Kink at $P^*$};
 
     % --- Marginal-revenue curve (MR) ------------------------------
@@ -6326,7 +6332,7 @@ $\bullet$\enspace \textit{Marginal-cost pricing}: $P=MC$ is allocatively efficie
     % the axis instantly.  Draw just a short stub from (50,0) going down-right
     % to indicate where the lower MR would continue.
     \addplot[curve secondary, domain=50:51, samples=2] {-2.4*x + 120};
-    \node[econ nodetext, font=\scriptsize\itshape, color=CurveRose, anchor=south west]
+    \node[econ nodetext, font=\scriptsize\itshape, text=CurveRose, anchor=south west]
         at (axis cs:30,22) {$MR$};
 
     % MR-gap segment (the vertical discontinuity at Q*)
@@ -6335,22 +6341,22 @@ $\bullet$\enspace \textit{Marginal-cost pricing}: $P=MC$ is allocatively efficie
     \draw[decorate, decoration={brace, amplitude=3pt}, color=AnnotGray,
           line width=0.4pt]
         (axis cs:51,30) -- (axis cs:51,0)
-        node[midway, right=3pt, font=\scriptsize, color=AnnotGray]
+        node[midway, right=3pt, font=\scriptsize, text=AnnotGray]
         {$MR$ gap};
 
     % --- MC curves (any MC in the gap yields the same Q*, P*) -----
     \addplot[curve danger, domain=12:85] {10};
-    \node[econ nodetext, font=\scriptsize, color=CurveDanger, anchor=west]
+    \node[econ nodetext, font=\scriptsize, text=CurveDanger, anchor=west]
         at (axis cs:84,10) {$MC_1$};
     \addplot[curve danger, densely dashed, domain=12:85] {26};
-    \node[econ nodetext, font=\scriptsize, color=CurveDanger, anchor=west]
+    \node[econ nodetext, font=\scriptsize, text=CurveDanger, anchor=west]
         at (axis cs:84,26) {$MC_2$};
 
     % Q* projection (only the horizontal from y-axis to the kink)
     \addplot[guide projection] coordinates {(0,60)(50,60)};
 
     % Explanatory callout near the gap
-    \node[econ nodetext, font=\scriptsize, color=AnnotGray, align=left, anchor=north west]
+    \node[econ nodetext, font=\scriptsize, text=AnnotGray, align=left, anchor=north west]
         at (axis cs:58,55)
         {Any $MC$ inside\\the gap leaves\\$P^*,\;Q^*$ unchanged};
   \end{axis}
@@ -6716,12 +6722,12 @@ Selling the same product/service to different consumers at \textbf{different pri
     ytick={20}, yticklabels={$MC$}
   ]
     \addplot[curve secondary, domain=5:75, samples=60] {-0.75*x + 57.5};
-    \node[econ nodetext, font=\scriptsize\itshape, color=CurveRose] at (axis cs:64,8) {$\Sigma MR$};
+    \node[econ nodetext, font=\scriptsize\itshape, text=CurveRose] at (axis cs:64,8) {$\Sigma MR$};
     \addplot[curve danger, domain=5:70] {20};
-    \node[econ nodetext, font=\scriptsize, color=CurveDanger] at (axis cs:68,23) {$MC$};
+    \node[econ nodetext, font=\scriptsize, text=CurveDanger] at (axis cs:68,23) {$MC$};
     \addplot[guide projection] coordinates {(50,0)(50,20)(0,20)};
     \addplot[only marks, mark=*, mark size=2pt, AnnotGray] coordinates {(50,20)};
-    \node[econ nodetext, font=\small, align=center, color=CurveNavy] at (axis cs:25,55)
+    \node[econ nodetext, font=\small, align=center, text=CurveNavy] at (axis cs:25,55)
       {Set $\Sigma MR = MC$\\to find $MR^*$\\then equate in\\each market};
   \end{axis}
 \end{tikzpicture}%
@@ -6744,12 +6750,12 @@ Carry $MR^*$ back to each sub-market to find its price and quantity.%
     ytick={20,50}, yticklabels={$MR^*$,$P_1$}
   ]
     \addplot[curve primary, domain=2:52] {-1.5*x + 80};
-    \node[econ nodetext, font=\scriptsize\itshape, color=CurveNavy] at (axis cs:50,8) {$AR_1$};
+    \node[econ nodetext, font=\scriptsize\itshape, text=CurveNavy] at (axis cs:50,8) {$AR_1$};
     \addplot[curve secondary, domain=2:27] {-3*x + 80};
-    \node[econ nodetext, font=\scriptsize\itshape, color=CurveRose] at (axis cs:24,5) {$MR_1$};
+    \node[econ nodetext, font=\scriptsize\itshape, text=CurveRose] at (axis cs:24,5) {$MR_1$};
     \addplot[guide projection] coordinates {(20,0)(20,50)(0,50)};
     \addplot[guide projection] coordinates {(0,20)(20,20)};
-    \node[econ nodetext, font=\scriptsize, color=AnnotGray] at (axis cs:10,24) {$MR=MC$};
+    \node[econ nodetext, font=\scriptsize, text=AnnotGray] at (axis cs:10,24) {$MR=MC$};
     \addplot[only marks, mark=*, mark size=2pt, AnnotGray] coordinates {(20,50)(20,20)};
   \end{axis}
 \end{tikzpicture}%
@@ -6773,12 +6779,12 @@ Price-insensitive buyers pay more.%
     ytick={20,35}, yticklabels={$MR^*$,$P_2$}
   ]
     \addplot[curve primary, domain=2:55] {-0.5*x + 50};
-    \node[econ nodetext, font=\scriptsize\itshape, color=CurveNavy] at (axis cs:52,25) {$AR_2$};
+    \node[econ nodetext, font=\scriptsize\itshape, text=CurveNavy] at (axis cs:52,25) {$AR_2$};
     \addplot[curve secondary, domain=2:50] {-x + 50};
-    \node[econ nodetext, font=\scriptsize\itshape, color=CurveRose] at (axis cs:46,4) {$MR_2$};
+    \node[econ nodetext, font=\scriptsize\itshape, text=CurveRose] at (axis cs:46,4) {$MR_2$};
     \addplot[guide projection] coordinates {(30,0)(30,35)(0,35)};
     \addplot[guide projection] coordinates {(0,20)(30,20)};
-    \node[econ nodetext, font=\scriptsize, color=AnnotGray] at (axis cs:14,24) {$MR=MC$};
+    \node[econ nodetext, font=\scriptsize, text=AnnotGray] at (axis cs:14,24) {$MR=MC$};
     \addplot[only marks, mark=*, mark size=2pt, AnnotGray] coordinates {(30,35)(30,20)};
   \end{axis}
 \end{tikzpicture}%
@@ -7208,9 +7214,9 @@ This is the standard Demand and Supply model. \textbf{Equilibrium:} Where demand
     ytick={50}, yticklabels={$W_e$}
   ]
     \addplot[curve primary, domain=10:90] {0.8*x+10};
-    \node[econ nodetext, font=\small, color=CurveNavy] at (axis cs:88,84) {$S_L$};
+    \node[econ nodetext, font=\small, text=CurveNavy] at (axis cs:88,84) {$S_L$};
     \addplot[curve accent, domain=10:90] {-0.8*x+90};
-    \node[econ nodetext, font=\small, color=CurveGold] at (axis cs:88,23) {$D_L = MRP$};
+    \node[econ nodetext, font=\small, text=CurveGold] at (axis cs:78,13) {$D_L = MRP$};
     \addplot[guide projection] coordinates {(50,0)(50,50)};
     \addplot[guide projection] coordinates {(0,50)(50,50)};
     \addplot[only marks, mark=*, mark size=2pt, color=CurveNavy] coordinates {(50,50)};
@@ -7263,18 +7269,18 @@ A single buyer of labour in a market (e.g., a large factory in a small town, the
     title style={at={(0.5,1.06)}, anchor=south, yshift=4pt}
   ]
     \addplot[curve primary, domain=10:90] {0.8*x + 0};
-    \node[econ nodetext, font=\scriptsize\itshape, color=CurveNavy] at (axis cs:88,76) {$S_L$};
+    \node[econ nodetext, font=\scriptsize\itshape, text=CurveNavy] at (axis cs:88,76) {$S_L$};
     \addplot[curve accent, domain=10:90] {-0.8*x + 100};
-    \node[econ nodetext, font=\scriptsize\itshape, color=CurveGold] at (axis cs:88,28) {$D_L$};
+    \node[econ nodetext, font=\scriptsize\itshape, text=CurveGold] at (axis cs:88,28) {$D_L$};
     \addplot[guide projection] coordinates {(62.5,0)(62.5,50)(0,50)};
     \addplot[only marks, mark=*, mark size=2pt, AnnotGray] coordinates {(62.5,50)};
     \addplot[price floor, domain=0:100] {60};
-    \node[econ nodetext, font=\scriptsize, color=CurveDanger, anchor=west] at (axis cs:90,63) {$W_{\min}$};
+    \node[econ nodetext, font=\scriptsize, text=CurveDanger, anchor=west] at (axis cs:90,63) {$W_{\min}$};
     \addplot[guide projection] coordinates {(50,60)(50,0)};
     \addplot[guide projection] coordinates {(75,60)(75,0)};
     \draw[{Latex[length=3pt]}-{Latex[length=3pt]}, color=CurveSage, line width=0.5pt]
       (axis cs:50,7) -- (axis cs:75,7);
-    \node[econ nodetext, font=\scriptsize, color=CurveSage, anchor=south] at (axis cs:62.5,8) {Unemployment};
+    \node[econ nodetext, font=\scriptsize, text=CurveSage, anchor=south] at (axis cs:62.5,8) {Unemployment};
   \end{axis}
 \end{tikzpicture}
 }{%
@@ -7291,11 +7297,11 @@ A single buyer of labour in a market (e.g., a large factory in a small town, the
     title style={at={(0.5,1.06)}, anchor=south, yshift=4pt}
   ]
     \addplot[curve primary, domain=5:90] {0.8*x + 0};
-    \node[econ nodetext, font=\scriptsize\itshape, color=CurveNavy, anchor=west] at (axis cs:84,72) {$S_L\!=\!ACL$};
+    \node[econ nodetext, font=\scriptsize\itshape, text=CurveNavy, anchor=west] at (axis cs:84,72) {$S_L\!=\!ACL$};
     \addplot[curve danger, domain=5:60] {1.6*x + 0};
-    \node[econ nodetext, font=\scriptsize\itshape, color=CurveDanger, anchor=south west] at (axis cs:56,92) {$MCL$};
+    \node[econ nodetext, font=\scriptsize\itshape, text=CurveDanger, anchor=south west] at (axis cs:56,92) {$MCL$};
     \addplot[curve accent, domain=5:90] {-0.9*x + 100};
-    \node[econ nodetext, font=\scriptsize\itshape, color=CurveGold, anchor=west] at (axis cs:84,22) {$MRP\!=\!D_L$};
+    \node[econ nodetext, font=\scriptsize\itshape, text=CurveGold, anchor=west] at (axis cs:84,22) {$MRP\!=\!D_L$};
     \addplot[guide projection] coordinates {(40,0)(40,64)};
     \addplot[guide projection] coordinates {(40,32)(0,32)};
     \addplot[guide projection] coordinates {(59,0)(59,47)(0,47)};
@@ -7305,7 +7311,7 @@ A single buyer of labour in a market (e.g., a large factory in a small town, the
     % "Monopsony exploitation" arrow between W_M and MRP at Q_M
     \draw[{Latex[length=3pt]}-{Latex[length=3pt]}, color=CurveRose, line width=0.5pt]
       (axis cs:43,32) -- (axis cs:43,64);
-    \node[econ nodetext, font=\scriptsize, color=CurveRose, anchor=west, align=left] at (axis cs:44,48)
+    \node[econ nodetext, font=\scriptsize, text=CurveRose, anchor=east, align=right] at (axis cs:42,48)
       {Monopsony\\exploitation};
   \end{axis}
 \end{tikzpicture}%
@@ -7360,21 +7366,21 @@ A brain surgeon earning £200,000 whose next best job pays £40,000 has Transfer
   ]
     % Supply curve (upward sloping)
     \addplot[curve primary, domain=5:90] {(5/6)*x + 5};
-    \node[econ nodetext, font=\small, color=CurveNavy] at (axis cs:88,80) {$S_L$};
+    \node[econ nodetext, font=\small, text=CurveNavy] at (axis cs:80,88) {$S_L$};
     % Demand (MRP)
     \addplot[curve accent, domain=5:90] {-0.7*x + 97};
-    \node[econ nodetext, font=\small, color=CurveGold] at (axis cs:88,38) {$D_L = MRP$};
+    \node[econ nodetext, font=\small, text=CurveGold] at (axis cs:78,28) {$D_L = MRP$};
     % Equilibrium
     \addplot[guide projection] coordinates {(60,0)(60,55)(0,55)};
     \addplot[only marks, mark=*, mark size=2.5pt, AnnotGray] coordinates {(60,55)};
     % Transfer earnings = area under supply curve up to Q_e
     \addplot[fill=FillPrimary, opacity=0.6, draw=none]
       coordinates {(0,5)(5,9)(10,13)(15,17)(20,21)(25,26)(30,30)(35,34)(40,38)(45,42)(50,46)(55,50)(60,55)(60,0)(0,0)};
-    \node[econ nodetext, font=\small, color=CurveNavy, align=center] at (axis cs:25,25) {Transfer\\Earnings};
+    \node[econ nodetext, font=\small, text=CurveNavy, align=center] at (axis cs:25,14) {Transfer\\Earnings};
     % Economic rent = area between wage line and supply curve
     \addplot[fill=FillGold, opacity=0.7, draw=none]
       coordinates {(0,55)(5,55)(10,55)(15,55)(20,55)(25,55)(30,55)(35,55)(40,55)(45,55)(50,55)(55,55)(60,55)(55,50)(50,46)(45,42)(40,38)(35,34)(30,30)(25,26)(20,21)(15,17)(10,13)(5,9)(0,5)};
-    \node[econ nodetext, font=\small, color=CurveGold, align=center] at (axis cs:22,52) {Economic\\Rent};
+    \node[econ nodetext, font=\small, text=CurveGold, align=center] at (axis cs:22,40) {Economic\\Rent};
     % Wage line
     \addplot[guide projection, domain=0:65] {55};
   \end{axis}
@@ -7726,22 +7732,23 @@ This diagram shows how equilibrium national income is determined.
     xmin=0, xmax=100, ymin=0, ymax=100,
     xlabel={\small Real National Income (Y)},
     ylabel={\small Aggregate Demand (AD)},
+    xlabel style={yshift=-14pt},
     xtick={38,65}, xticklabels={$Y_1$,$Y_2$},
     ytick=\empty
   ]
     \addplot[thick, AnnotGray, domain=0:95] {x};
-    \node[econ nodetext, font=\small, AnnotGray] at (axis cs:90,93) {45°};
+    \node[econ nodetext, font=\small, text=AnnotGray] at (axis cs:90,93) {45°};
     \addplot[thick, CurveGold, domain=0:85] {0.7*x+11.4};
-    \node[econ nodetext, font=\small, CurveGold] at (axis cs:82,74) {$AD_1$};
+    \node[econ nodetext, font=\small, text=CurveGold] at (axis cs:82,74) {$AD_1$};
     \addplot[thick, CurveGold, dashed, domain=0:95] {0.7*x+19.5};
-    \node[econ nodetext, font=\small, CurveGold] at (axis cs:88,86) {$AD_2$};
+    \node[econ nodetext, font=\small, text=CurveGold] at (axis cs:88,86) {$AD_2$};
     \addplot[guide projection] coordinates {(38,0)(38,38)};
     \addplot[guide projection] coordinates {(65,0)(65,65)};
     \addplot[only marks, mark=*, mark size=2pt, CurveNavy] coordinates {(38,38)(65,65)};
     \node[econ nodetext, font=\scriptsize, left] at (axis cs:38,38) {$E_1$};
     \node[econ nodetext, font=\scriptsize, left] at (axis cs:65,65) {$E_2$};
-    \draw[<->, thick, CurveNavy] (axis cs:38,-5) -- (axis cs:65,-5);
-    \node[econ nodetext, font=\scriptsize, CurveNavy] at (axis cs:52,-9) {Multiplied $\Delta Y$};
+    \draw[<->, thick, CurveNavy] (axis cs:38,-11) -- (axis cs:65,-11);
+    \node[econ nodetext, font=\scriptsize, text=CurveNavy] at (axis cs:52,-17) {Multiplied $\Delta Y$};
   \end{axis}
 \end{tikzpicture}%
 }{%
@@ -7934,16 +7941,16 @@ An Output Gap is the difference between actual GDP and potential GDP.
     title style={at={(0.5,1.06)}, anchor=south, yshift=4pt}
   ]
     \addplot[curve primary, domain=5:88] {-0.85*x + 114.5};
-    \node[econ nodetext, font=\scriptsize\itshape, color=CurveNavy] at (axis cs:86,18) {$AD$};
+    \node[econ nodetext, font=\scriptsize\itshape, text=CurveNavy] at (axis cs:86,18) {$AD$};
     \addplot[curve accent, domain=5:80, samples=60] {5*exp(0.04*(x-55))+46};
-    \node[econ nodetext, font=\scriptsize\itshape, color=CurveGold] at (axis cs:58,90) {$SRAS$};
+    \node[econ nodetext, font=\scriptsize\itshape, text=CurveGold] at (axis cs:58,90) {$SRAS$};
     \addplot[curve danger] coordinates {(50,0)(50,100)};
-    \node[econ nodetext, font=\scriptsize\itshape, color=CurveDanger, anchor=south] at (axis cs:50,101) {$LRAS$};
+    \node[econ nodetext, font=\scriptsize\itshape, text=CurveDanger, anchor=south] at (axis cs:50,101) {$LRAS$};
     \addplot[guide projection] coordinates {(70,0)(70,55)(0,55)};
     \addplot[only marks, mark=*, mark size=2pt, AxisCharcoal] coordinates {(70,55)};
     \draw[{Latex[length=3pt]}-{Latex[length=3pt]}, color=CurveGold, line width=0.5pt]
       (axis cs:50,8) -- (axis cs:70,8);
-    \node[econ nodetext, font=\scriptsize, color=CurveGold, anchor=south] at (axis cs:60,9) {+\,gap};
+    \node[econ nodetext, font=\scriptsize, text=CurveGold, anchor=south] at (axis cs:60,9) {+\,gap};
   \end{axis}
 \end{tikzpicture}
 }{%
@@ -7960,16 +7967,16 @@ An Output Gap is the difference between actual GDP and potential GDP.
     title style={at={(0.5,1.06)}, anchor=south, yshift=4pt}
   ]
     \addplot[curve primary, domain=5:75] {-0.8*x + 70};
-    \node[econ nodetext, font=\scriptsize\itshape, color=CurveNavy] at (axis cs:72,12) {$AD$};
+    \node[econ nodetext, font=\scriptsize\itshape, text=CurveNavy] at (axis cs:72,12) {$AD$};
     \addplot[curve accent, domain=5:70, samples=60] {5*exp(0.04*(x-55))+37.5};
-    \node[econ nodetext, font=\scriptsize\itshape, color=CurveGold] at (axis cs:58,82) {$SRAS$};
+    \node[econ nodetext, font=\scriptsize\itshape, text=CurveGold] at (axis cs:58,82) {$SRAS$};
     \addplot[curve danger] coordinates {(55,0)(55,100)};
-    \node[econ nodetext, font=\scriptsize\itshape, color=CurveDanger, anchor=south] at (axis cs:55,101) {$LRAS$};
+    \node[econ nodetext, font=\scriptsize\itshape, text=CurveDanger, anchor=south] at (axis cs:55,101) {$LRAS$};
     \addplot[guide projection] coordinates {(38,0)(38,40)(0,40)};
     \addplot[only marks, mark=*, mark size=2pt, AxisCharcoal] coordinates {(38,40)};
     \draw[{Latex[length=3pt]}-{Latex[length=3pt]}, color=CurveGold, line width=0.5pt]
       (axis cs:38,8) -- (axis cs:55,8);
-    \node[econ nodetext, font=\scriptsize, color=CurveGold, anchor=south] at (axis cs:46.5,9) {$-$\,gap};
+    \node[econ nodetext, font=\scriptsize, text=CurveGold, anchor=south] at (axis cs:46.5,9) {$-$\,gap};
   \end{axis}
 \end{tikzpicture}%
 }{%
@@ -8014,7 +8021,7 @@ The fluctuations in real GDP around its long-term trend (potential growth). It c
   ]
     % --- Long-run trend (dashed, neutral) ----------------------------
     \addplot[thick, color=AnnotGray, dashed, domain=0:100] {0.4*x + 45};
-    \node[econ nodetext, font=\scriptsize\itshape, color=AnnotGray, anchor=west]
+    \node[econ nodetext, font=\scriptsize\itshape, text=AnnotGray, anchor=west]
         at (axis cs:96,85) {Trend};
     % --- The business cycle: sine wave around the trend --------------
     %    GDP(t) = trend + 15 sin(0.14 t)   (angle is in radians-equivalent)
@@ -8023,28 +8030,28 @@ The fluctuations in real GDP around its long-term trend (potential growth). It c
     % --- Phase labels --------------------------------------------------
     % Place each label well clear of the curve, anchored on the side
     % opposite the next phase, so they never overlap.
-    \node[econ nodetext, font=\scriptsize\bfseries, color=CurveSage, anchor=south]
+    \node[econ nodetext, font=\scriptsize\bfseries, text=CurveSage, anchor=south]
         at (axis cs:11,82)   {Boom / Peak};
-    \node[econ nodetext, font=\scriptsize\itshape, color=CurveDanger, anchor=north]
+    \node[econ nodetext, font=\scriptsize\itshape, text=CurveDanger, anchor=north]
         at (axis cs:25,55)   {Recession};
-    \node[econ nodetext, font=\scriptsize\bfseries, color=CurveDanger, anchor=north]
+    \node[econ nodetext, font=\scriptsize\bfseries, text=CurveDanger, anchor=north]
         at (axis cs:36,45)   {Trough};
-    \node[econ nodetext, font=\scriptsize\itshape, color=CurveSage, anchor=south]
+    \node[econ nodetext, font=\scriptsize\itshape, text=CurveSage, anchor=south]
         at (axis cs:47,68)   {Recovery};
-    \node[econ nodetext, font=\scriptsize\bfseries, color=CurveSage, anchor=south]
+    \node[econ nodetext, font=\scriptsize\bfseries, text=CurveSage, anchor=south]
         at (axis cs:58,92)   {Boom / Peak};
-    \node[econ nodetext, font=\scriptsize\bfseries, color=CurveDanger, anchor=north]
+    \node[econ nodetext, font=\scriptsize\bfseries, text=CurveDanger, anchor=north]
         at (axis cs:80,55)   {Trough};
     % --- Output-gap brackets (above peak, below trough) ---------------
     \draw[{Latex[length=3pt]}-{Latex[length=3pt]}, color=CurveGold,
           line width=0.4pt]
         (axis cs:11,75) -- (axis cs:11,65.6);
-    \node[econ nodetext, font=\scriptsize, color=CurveGold, anchor=west]
+    \node[econ nodetext, font=\scriptsize, text=CurveGold, anchor=west]
         at (axis cs:12,70) {$+$\,gap};
     \draw[{Latex[length=3pt]}-{Latex[length=3pt]}, color=CurveGold,
           line width=0.4pt]
         (axis cs:36,52) -- (axis cs:36,58.4);
-    \node[econ nodetext, font=\scriptsize, color=CurveGold, anchor=west]
+    \node[econ nodetext, font=\scriptsize, text=CurveGold, anchor=west]
         at (axis cs:37,55) {$-$\,gap};
   \end{axis}
 \end{tikzpicture}%
@@ -8084,16 +8091,16 @@ Mechanisms built into government finances that automatically reduce the size of 
     title style={at={(0.5,1.06)}, anchor=south, yshift=4pt}
   ]
     \addplot[thick, color=AnnotGray, domain=0:95] {x};
-    \node[econ nodetext, font=\scriptsize, color=AnnotGray] at (axis cs:90,95) {$45^\circ$};
+    \node[econ nodetext, font=\scriptsize, text=AnnotGray] at (axis cs:90,95) {$45^\circ$};
     \addplot[curve primary, domain=0:85] {0.7*x + 15};
-    \node[econ nodetext, font=\scriptsize\itshape, color=CurveNavy] at (axis cs:80,74) {$AD$};
+    \node[econ nodetext, font=\scriptsize\itshape, text=CurveNavy] at (axis cs:80,74) {$AD$};
     \addplot[guide projection] coordinates {(50,0)(50,50)};
     \addplot[guide projection] coordinates {(65,0)(65,65)};
     \addplot[only marks, mark=*, mark size=2pt, AxisCharcoal] coordinates {(50,50)};
     \addplot[guide projection] coordinates {(65,60.5)(0,60.5)};
-    \draw[{Latex[length=3pt]}-{Latex[length=3pt]}, color=CurveDanger, line width=0.5pt]
+    \draw[|-|, color=CurveDanger, line width=0.7pt]
       (axis cs:68,60.5) -- (axis cs:68,65);
-    \node[econ nodetext, font=\scriptsize, color=CurveDanger, anchor=west] at (axis cs:69,62.75) {Deflationary};
+    \node[econ nodetext, font=\scriptsize, text=CurveDanger, anchor=west] at (axis cs:69,62.75) {Deflationary};
   \end{axis}
 \end{tikzpicture}
 }{%
@@ -8110,16 +8117,16 @@ Mechanisms built into government finances that automatically reduce the size of 
     title style={at={(0.5,1.06)}, anchor=south, yshift=4pt}
   ]
     \addplot[thick, color=AnnotGray, domain=0:95] {x};
-    \node[econ nodetext, font=\scriptsize, color=AnnotGray] at (axis cs:90,95) {$45^\circ$};
+    \node[econ nodetext, font=\scriptsize, text=AnnotGray] at (axis cs:90,95) {$45^\circ$};
     \addplot[curve primary, domain=0:85] {0.7*x + 19.5};
-    \node[econ nodetext, font=\scriptsize\itshape, color=CurveNavy] at (axis cs:80,82) {$AD$};
+    \node[econ nodetext, font=\scriptsize\itshape, text=CurveNavy] at (axis cs:80,82) {$AD$};
     \addplot[guide projection] coordinates {(65,0)(65,65)};
     \addplot[guide projection] coordinates {(40,0)(40,40)};
     \addplot[only marks, mark=*, mark size=2pt, AxisCharcoal] coordinates {(65,65)};
     \addplot[guide projection] coordinates {(40,47.5)(0,47.5)};
-    \draw[{Latex[length=3pt]}-{Latex[length=3pt]}, color=CurveDanger, line width=0.5pt]
+    \draw[|-|, color=CurveDanger, line width=0.7pt]
       (axis cs:42,40) -- (axis cs:42,47.5);
-    \node[econ nodetext, font=\scriptsize, color=CurveDanger, anchor=west] at (axis cs:43,43.75) {Inflationary};
+    \node[econ nodetext, font=\scriptsize, text=CurveDanger, anchor=west] at (axis cs:43,43.75) {Inflationary};
   \end{axis}
 \end{tikzpicture}
 }{%
@@ -8896,19 +8903,19 @@ This is a pivotal concept in macroeconomic history and policy.
     xmin=0, xmax=12, ymin=0, ymax=12,
     xlabel={\small Unemployment Rate (\%)},
     ylabel={\small Inflation Rate (\%)},
-    xtick={4,8}, xticklabels={$U_1$,$U_2$},
+    xtick={4,8}, xticklabels={$U_2$,$U_1$},
     ytick={7,3}, yticklabels={$\pi_2$,$\pi_1$},
     tick style={draw=none}
   ]
     \addplot[curve primary, domain=2.3:11, samples=80] {38.25/(x+0.5)-1.5};
-    \node[econ nodetext, font=\small, color=CurveNavy] at (axis cs:10.2,1.2) {$SRPC$};
+    \node[econ nodetext, font=\small, text=CurveNavy] at (axis cs:10.2,1.2) {$SRPC$};
     \addplot[econ point] coordinates {(4,7)(8,3)};
-    \node[econ nodetext, font=\small, above right] at (axis cs:4,7) {A};
-    \node[econ nodetext, font=\small, above right] at (axis cs:8,3) {B};
+    \node[econ nodetext, font=\small, above right] at (axis cs:4,7) {B};
+    \node[econ nodetext, font=\small, above right] at (axis cs:8,3) {A};
     \addplot[guide projection] coordinates {(4,0)(4,7)(0,7)};
     \addplot[guide projection] coordinates {(8,0)(8,3)(0,3)};
     \draw[->, thick, CurveGold] (axis cs:7.5,3.5) -- (axis cs:4.5,6.5);
-    \node[econ nodetext, font=\footnotesize, color=CurveGold] at (axis cs:6.2,5.3) {AD boost};
+    \node[econ nodetext, font=\footnotesize, text=CurveGold] at (axis cs:6.2,5.3) {AD boost};
   \end{axis}
 \end{tikzpicture}%
 }{%
@@ -8944,11 +8951,11 @@ The SRPC shows the inverse relationship between inflation and unemployment in th
     tick style={draw=none}
   ]
     \addplot[curve primary, domain=1.5:11, samples=80] {5.5/(x+0.5)+2};
-    \node[econ nodetext, font=\footnotesize, color=CurveNavy] at (axis cs:10.5,0.8) {$SRPC_1$};
+    \node[econ nodetext, font=\footnotesize, text=CurveNavy] at (axis cs:10.5,0.8) {$SRPC_1$};
     \addplot[curve primary shift, domain=1.5:11, samples=80] {3.5/(x+0.5)+7};
-    \node[econ nodetext, font=\footnotesize, color=CurveNavy] at (axis cs:10.5,6) {$SRPC_2$};
+    \node[econ nodetext, font=\footnotesize, text=CurveNavy] at (axis cs:10.5,6) {$SRPC_2$};
     \addplot[curve accent] coordinates {(5,0)(5,13)};
-    \node[econ nodetext, font=\small, color=CurveGold, right] at (axis cs:5,12.5) {$LRPC$};
+    \node[econ nodetext, font=\small, text=CurveGold, right] at (axis cs:5,12.5) {$LRPC$};
     \addplot[econ point] coordinates {(5,3)(3,8)(5,8)};
     \node[econ nodetext, font=\small, left] at (axis cs:5,3) {A};
     \node[econ nodetext, font=\small, left] at (axis cs:3,8) {B};
@@ -9025,7 +9032,7 @@ Suggests there is an optimal tax rate that maximises revenue. If tax rates are t
     % Peak annotation
     \addplot[guide projection] coordinates {(50,0)(50,65)};
     \addplot[econ point accent] coordinates {(50,65)};
-    \node[econ nodetext, font=\small, color=CurveGold, above right] at (axis cs:50,65) {Max revenue at $t^*$};
+    \node[econ nodetext, font=\small, text=CurveGold, above right] at (axis cs:50,65) {Max revenue at $t^*$};
     % Left and right zones
     \node[econ nodetext, font=\footnotesize, align=center, FillPositive!70!black] at (axis cs:25,50)
       {Increasing revenue zone};
@@ -9625,10 +9632,10 @@ This shows why improvement is not immediate, even if the Marshall-Lerner conditi
       (0,1.5)(2,1.2)(3,-2.5)(5,-2.8)(7,-1)(9,2)
     };
     \addplot[guide projection] coordinates {(0,0)(10,0)};
-    \node[econ nodetext, font=\footnotesize, color=CurveNavy, align=center] at (axis cs:4,-3.4) {Short-run worsening};
-    \node[econ nodetext, font=\footnotesize, color=CurveNavy, align=center] at (axis cs:8.5,1.5) {Long-run\\improvement};
+    \node[econ nodetext, font=\footnotesize, text=CurveNavy, align=center] at (axis cs:4,-3.4) {Short-run worsening};
+    \node[econ nodetext, font=\footnotesize, text=CurveNavy, align=center] at (axis cs:8.5,1.5) {Long-run\\improvement};
     \addplot[guide projection] coordinates {(2,-4)(2,1.5)};
-    \node[econ nodetext, font=\footnotesize, above, color=CurveNavy] at (axis cs:5.5,2) {$J$-shape};
+    \node[econ nodetext, font=\footnotesize, above, text=CurveNavy] at (axis cs:5.5,2) {$J$-shape};
   \end{axis}
 \end{tikzpicture}%
 }{%
