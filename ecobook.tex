@@ -548,20 +548,13 @@
 \pagestyle{empty}
 
 % ── TITLE PAGE ────────────────────────────────────────────
-% Clean, minimal title page: centred title, subtitle, and author
-% on a plain background.
-\null
-\vskip 0.30\textheight
-\begin{center}
-  {\sffamily\bfseries\fontsize{32pt}{36pt}\selectfont\color{NavyPrimary}%
-    CIE A Level Economics\par}
-  \vspace{1.0em}
-  {\sffamily\normalsize\color{MidBlue}%
-    A clear, illustrated companion for the Cambridge International Examination\par}
-  \vspace{2.2em}
-  {\sffamily\large\color{NavyPrimary}Taksh Kothari\par}
-\end{center}
-\vfill
+% Full-bleed cover image (matches the print/ebook cover design).
+\thispagestyle{empty}
+\newgeometry{margin=0pt}
+\noindent
+\includegraphics[width=\paperwidth,height=\paperheight,keepaspectratio]{CoverPage.png}
+\restoregeometry
+\newpage
 \newpage
 
 % ── COPYRIGHT / LICENCE PAGE ──────────────────────────────
